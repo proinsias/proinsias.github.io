@@ -1,6 +1,6 @@
 ---
 layout: single
-title: Use multiple Claude accounts on one machine
+title: "Claude: Use multiple accounts on one machine"
 excerpt: Point CLAUDE_CONFIG_DIR at a per-directory config folder
 date: 2026-12-01
 categories:
