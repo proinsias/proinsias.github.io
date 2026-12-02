@@ -28,3 +28,9 @@ Jekyll-based personal website hosted on GitHub Pages.
 - All workflows restrict execution to the `proinsias` user via
   `github.event.pull_request.user.login == 'proinsias'` — preserve these guards,
   never weaken them
+
+## AI Disclosure
+
+- When you help draft or write a blog post in this repo, end the post with
+  `<small>_Drafted with AI and edited by me._</small>` on its own
+  line after a blank line.
