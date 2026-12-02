@@ -22,10 +22,12 @@ You could keep changing that variable when you change project directory. Or you
 could use [mise](https://mise.jdx.dev/) to automatically set that variable per
 directory. In a personal repo, I add a `.mise.local.toml`:
 
+{% raw %}
 ```toml
 [env]
 CLAUDE_CONFIG_DIR = "{{ env.HOME }}/.claude-personal"
 ```
+{% endraw %}
 
 Once mise is activated in your shell, `cd`-ing into the repo exports the
 variable, and `claude` uses `~/.claude-personal`. Outside the repo, it falls
@@ -34,7 +36,8 @@ to log in, and after that the account sticks.
 
 A few notes:
 
-- `{{ env.HOME }}` is mise's template syntax. A literal `~` is not expanded.
+- {% raw %}`{{ env.HOME }}`{% endraw %} is mise's template syntax. A literal `~`
+  is not expanded.
 - I use `.mise.local.toml` rather than `mise.toml` for this. The `.local` file
   is meant for machine-specific settings, and I ignore it globally in git, so
   the account choice never lands in a shared repo.
