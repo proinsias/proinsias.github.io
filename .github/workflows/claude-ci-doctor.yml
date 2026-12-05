@@ -26,12 +26,57 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
 
+      - name: Check for a Claude credential failure
+        id: preflight
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_NAME: ${{ github.event.workflow_run.name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          # If the failed run died on Claude authentication, CI Doctor would
+          # fail the same way. Report it without Claude instead.
+          log="$(gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --log-failed 2>/dev/null || true)"
+          patterns=(
+            -e 'oauth token (has )?(expired|been revoked)'
+            -e 'invalid (api key|bearer token|x-api-key)'
+            -e 'authentication_error'
+            -e 'authentication_failed'
+            -e '"api_error_status": 401'
+            -e '401 unauthorized'
+            -e 'app token exchange failed'
+          )
+          if ! grep -qiE "${patterns[@]}" <<<"$log"; then
+            echo "auth_failure=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "auth_failure=true" >> "$GITHUB_OUTPUT"
+          title="CI Doctor: Claude credentials"
+          excerpt="$(grep -iE "${patterns[@]}" <<<"$log" | head -n 5)"
+          fence="\`\`\`"
+          fix="Renew \`CLAUDE_CODE_OAUTH_TOKEN\` (run \`claude setup-token\` locally,"
+          fix="$fix then update this repository's secret), or check that the"
+          fix="$fix Claude GitHub App is still installed here."
+          body="$(printf '%s\n' \
+            '<!-- ci-doctor -->' \
+            "**$RUN_NAME** failed on Claude authentication." \
+            "" "**Run**: $RUN_URL" "" \
+            "$fence" "$excerpt" "$fence" "" "$fix")"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "\"$title\" in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
+
       - name: Run Claude CI Doctor
-        uses: anthropics/claude-code-action@v1
+        if: steps.preflight.outputs.auth_failure != 'true'
+        uses: anthropics/claude-code-action@4fa93a88de49bbef68b10eb15aabedf28ca0e1ed # v1.0.271
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           additional_permissions: |
