@@ -23,6 +23,14 @@ Jekyll-based personal website hosted on GitHub Pages.
   new external links
 - `shellcheck` requires Docker Desktop for `.sh` changes
 
+## Git Workflow
+
+Direct commits to `master` are the standard workflow for this repo. The
+global rule "never commit directly to `master`" does not apply here.
+
+If `git status` shows the local branch is behind `origin/master`, run
+`git pull --ff-only` before committing to avoid unnecessary divergence.
+
 ## GitHub Actions
 
 - All workflows restrict execution to the `proinsias` user via
