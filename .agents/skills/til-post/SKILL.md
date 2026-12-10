@@ -1,6 +1,8 @@
 ---
 name: til-post
-description: Drafts a short TIL blog post in _posts/ from a prompt, matching site front matter. Use for TIL requests. Do NOT use for essays; use writing-pro.
+description:
+    Drafts a short TIL blog post in _posts/ from a prompt, matching site front
+    matter. Use for TIL requests. Do NOT use for essays; use writing-pro.
 ---
 
 # Drafting a TIL post
@@ -13,11 +15,11 @@ push, or open a PR: publishing is the user's call.
 - **One idea per post.** If the prompt holds several, ask whether to split.
 - **No long intro or conclusion.** Lead with the thing learned, then a code
   block or example, then one to three sentences of explanation, then sources.
-- **Never invent a URL, quote, or command output.** Use only links the user
-  gave or you fetched. `lychee` fails the commit on dead links.
+- **Never invent a URL, quote, or command output.** Use only links the user gave
+  or you fetched. `lychee` fails the commit on dead links.
 - **Footer is mandatory on every draft.** The file's last line, after one blank
-  line, is exactly:
-  `<small>_Drafted with AI and edited by me._</small>` (required by `AGENTS.md`).
+  line, is exactly: `<small>_Drafted with AI and edited by me._</small>`
+  (required by `AGENTS.md`).
 - **Wrap Liquid syntax** (`{{ ... }}`, `{% ... %}`) in `{% raw %}` /
   `{% endraw %}`, including inline code. Jekyll otherwise breaks the build.
 - Write in first person, plainly, like telling a coworker. No hype, no filler.
@@ -35,34 +37,67 @@ push, or open a PR: publishing is the user's call.
 5. **Write** `_posts/<year>/<YYYY-MM-DD>-<slug>.md` with today's date and a
    lowercase hyphenated slug. Template:
 
-   ```markdown
-   ---
-   layout: single
-   title: "Tool: What you learned"
-   excerpt: One short phrase
-   date: YYYY-MM-DD
-   categories:
-       - til
-   tags:
-       - <topic>
-       - til
-   ---
+    ```markdown
+    ---
+    layout: single
+    title: "Tool: What you learned"
+    excerpt: One short phrase
+    date: YYYY-MM-DD
+    # Uncomment in step 6 once the user picks an image:
+    # header:
+    #     image: /assets/images/<slug>.jpg
+    #     image_description: "Plain-language description of the image"
+    #     caption: >-
+    #         Photo:
+    #         [Author](https://commons.wikimedia.org/wiki/File:<name>),
+    #         [CC BY-SA 4.0](<LicenseUrl from the API>)
+    #     teaser: /assets/images/<slug>-thumbnail.jpg
+    categories:
+        - til
+    tags:
+        - <topic>
+        - til
+    ---
 
-   Body. Wrap at 80 columns.
+    Body. Wrap at 80 columns.
 
-   Via [source name](https://example.com).
+    Via [source name](https://example.com).
 
-   <small>_Drafted with AI and edited by me._</small>
-   ```
+    <small>_Drafted with AI and edited by me._</small>
+    ```
 
-   Leave out `last_modified_at`; a pre-commit hook adds it. Indent YAML lists
-   four spaces, as in existing posts. See [examples](references/examples.md).
-6. **Self-check:**
-   - `til` appears in both `categories` and `tags`
-   - no body line over 80 columns (code blocks excepted)
-   - Liquid syntax is wrapped in `{% raw %}`
-   - every link came from the user or a fetched page
-   - `tail -n 1 <file>` prints the footer exactly; add it if missing
-7. **Build:** `bundle exec jekyll build`; fix any error it reports.
-8. **Report:** the file path, unverified claims, and that the footer was
-   added. Optionally suggest the `humanizer` skill for a prose pass.
+    Leave out `last_modified_at`; a pre-commit hook adds it. Indent YAML lists
+    four spaces, as in existing posts. See [examples](references/examples.md).
+
+6. **Suggest an image.** Present candidates; never apply one unprompted.
+    - **Search** Wikimedia Commons only: WebSearch with
+      `allowed_domains: ["commons.wikimedia.org"]`. Use one or two concrete
+      visual metaphors for the topic (a stuck state, the tool's physical
+      analogue), not the tool name.
+    - **License gate.** For each candidate, fetch the license from the Commons
+      API (`prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1280` on the file's
+      title), never from a search snippet. Read `extmetadata.LicenseShortName`,
+      `LicenseUrl` and `Artist`. Offer only CC BY, CC BY-SA, CC0 or public
+      domain. Reject NC, ND, and anything unknown or under review.
+    - **Present, don't apply.** Show 3 candidates, each with its file-page link,
+      license and author, then wait for the user's pick. If fewer than 3 pass
+      the gate, show those and say so.
+    - **On pick, apply this recipe:**
+        1. Download the API's 1280px `thumburl` to `assets/images/<slug>.jpg`.
+        2. Make the thumbnail:
+           `magick assets/images/<slug>.jpg -resize 90x90^ -gravity center -extent 90x90 assets/images/<slug>-thumbnail.jpg`
+        3. Uncomment the template's `header:` block. The `caption` credits the
+           author (linked to the file page) and the license (linked to
+           `LicenseUrl`); `image_description` says what the image shows.
+7. **Self-check:**
+    - `til` appears in both `categories` and `tags`
+    - no body line over 80 columns (code blocks excepted)
+    - Liquid syntax is wrapped in `{% raw %}`
+    - every link came from the user or a fetched page
+    - `tail -n 1 <file>` prints the footer exactly; add it if missing
+    - if an image was applied: the credit link and license link are in
+      `caption`, both image files exist, and `file` shows the expected sizes
+      (1280 pixels wide for `<slug>.jpg`, 90 x 90 for `<slug>-thumbnail.jpg`)
+8. **Build:** `bundle exec jekyll build`; fix any error it reports.
+9. **Report:** the file path, unverified claims, and that the footer was added.
+   Optionally suggest the `humanizer` skill for a prose pass.
