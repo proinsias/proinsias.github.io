@@ -45,7 +45,8 @@ push, or open a PR: publishing is the user's call.
     date: YYYY-MM-DD
     # Uncomment in step 6 once the user picks an image:
     # header:
-    #     image: /assets/images/<slug>.jpg
+    #     overlay_image: /assets/images/<slug>.jpg
+    #     overlay_filter: 0.5
     #     image_description: "Plain-language description of the image"
     #     caption: >-
     #         Photo:
@@ -79,25 +80,33 @@ push, or open a PR: publishing is the user's call.
       title), never from a search snippet. Read `extmetadata.LicenseShortName`,
       `LicenseUrl` and `Artist`. Offer only CC BY, CC BY-SA, CC0 or public
       domain. Reject NC, ND, and anything unknown or under review.
+    - **Fit gate.** Offer only landscape images at least 1280 px wide. The hero
+      is a `cover` background centred behind the title, so the subject must
+      survive a centre crop and the middle must be calm enough for white text.
+      Skip diagrams and infographics.
     - **Present, don't apply.** Show 3 candidates, each with its file-page link,
       license and author, then wait for the user's pick. If fewer than 3 pass
-      the gate, show those and say so.
+      the gates, show those and say so.
     - **On pick, apply this recipe:**
         1. Download the API's 1280px `thumburl` to `assets/images/<slug>.jpg`.
         2. Make the thumbnail:
            `magick assets/images/<slug>.jpg -resize 90x90^ -gravity center -extent 90x90 assets/images/<slug>-thumbnail.jpg`
-        3. Uncomment the template's `header:` block. The `caption` credits the
-           author (linked to the file page) and the license (linked to
-           `LicenseUrl`); `image_description` says what the image shows.
+        3. Uncomment the template's `header:` block. Keep `overlay_image` and
+           `overlay_filter: 0.5`: never use `header.image`, which renders at
+           full width and full native height and fills a wide monitor. The
+           `caption` credits the author (linked to the file page) and the
+           license (linked to `LicenseUrl`); `image_description` says what the
+           image shows.
 7. **Self-check:**
     - `til` appears in both `categories` and `tags`
     - no body line over 80 columns (code blocks excepted)
     - Liquid syntax is wrapped in `{% raw %}`
     - every link came from the user or a fetched page
     - `tail -n 1 <file>` prints the footer exactly; add it if missing
-    - if an image was applied: the credit link and license link are in
-      `caption`, both image files exist, and `file` shows the expected sizes
-      (1280 pixels wide for `<slug>.jpg`, 90 x 90 for `<slug>-thumbnail.jpg`)
+    - if an image was applied: `header` uses `overlay_image` with
+      `overlay_filter`, the credit link and license link are in `caption`, both
+      image files exist, and `file` shows the expected sizes (1280 pixels wide
+      for `<slug>.jpg`, 90 x 90 for `<slug>-thumbnail.jpg`)
 8. **Build:** `bundle exec jekyll build`; fix any error it reports.
 9. **Report:** the file path, unverified claims, and that the footer was added.
    Optionally suggest the `humanizer` skill for a prose pass.

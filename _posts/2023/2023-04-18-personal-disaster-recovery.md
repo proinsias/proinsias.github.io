@@ -8,7 +8,8 @@ categories:
     - posts
 published: true
 header:
-    image: /assets/images/disaster_recovery_plan.jpg
+    overlay_image: /assets/images/disaster_recovery_plan.jpg
+    overlay_filter: 0.5
     image_description: "Disaster Recovery Plan"
     caption: "Disaster Recovery Plan (Photo credit: Jernej Furman on flickr)"
     teaser: /assets/images/disaster_recovery_plan_thumbnail.gif

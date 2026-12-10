@@ -8,7 +8,8 @@ last_modified_at: 2025-05-13 00:33:19
 categories:
     - productivity
 header:
-    image: /assets/images/monastery_on_skellig_michael.jpg
+    overlay_image: /assets/images/monastery_on_skellig_michael.jpg
+    overlay_filter: 0.5
     image_description: "Monastery on Skellig Michael"
     caption: "Monastery on Skellig Michael (Photo credit: amerune on flickr)"
     teaser: /assets/images/monastery_on_skellig_michael_thumbnail.gif

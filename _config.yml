@@ -432,7 +432,8 @@ prose:
             - name: "TrES"
               value: "tres"
       # header:
-      #    image: /assets/images/image_name
+      #    overlay_image: /assets/images/image_name
+      #    overlay_filter: 0.5
       #    image_description: 'danah boyd accepts her EFF award'
       #    caption: 'Courtesy of danah boyd'
       #    teaser: /assets/images/danah_boyd_eff_thumbnail.gif

@@ -4,7 +4,8 @@ title: "Git: Nudge a stuck pull request"
 excerpt: Push an empty commit when GitHub is stuck on "Processing updates"
 date: 2026-12-10
 header:
-    image: /assets/images/git-stuck-pr.jpg
+    overlay_image: /assets/images/git-stuck-pr.jpg
+    overlay_filter: 0.5
     image_description: "A traffic jam in Nairobi"
     caption: >-
         Photo:
@@ -35,14 +36,6 @@ and force push instead:
 git commit --amend --no-edit
 git push --force-with-lease
 ```
-
-Several people in the discussion said the empty commit fixed their PR. One
-needed a force push, and another closed the PR and opened a new one. I haven't
-hit this myself, so I haven't tried the amend variant on a stuck PR.
-
-I also have an earlier post on
-[creating an empty commit](https://proinsias.github.io/til/git-create-an-empty-commit/)
-to trigger CI.
 
 Via
 [this GitHub community discussion](https://github.com/orgs/community/discussions/118716).

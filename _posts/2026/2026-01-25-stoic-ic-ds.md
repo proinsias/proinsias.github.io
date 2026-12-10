@@ -6,9 +6,6 @@ last_modified_at: 2026-01-26 00:08:29
 categories:
     - stoicism
 header:
-    image: /assets/images/stoic-ic-ds.png
-    image_description: "Thriving as an IC Data Scientist"
-    caption: "Thriving as an IC Data Scientist"
     teaser: /assets/images/stoic-ic-ds-thumbnail.png
 excerpt: >-
     For Data Scientists facing lack of control over data and outcomes, Stoicism
@@ -34,6 +31,9 @@ preparation and reflection enhance focus on what's important, while embracing
 Stoic virtues (wisdom, justice, courage, temperance) and viewing career
 milestones as "indifferents" provides a path to a fulfilling and virtuous
 professional life, regardless of external circumstances.</small>
+
+<img src="/assets/images/stoic-ic-ds.png" alt="Thriving as an IC Data Scientist"
+width="500" class="align-center">
 
 The last year brought a series of job changes, a period of professional
 turbulence that's all too common in tech. It was an experience that could have

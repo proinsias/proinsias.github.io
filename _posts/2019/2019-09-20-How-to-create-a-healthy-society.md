@@ -9,7 +9,8 @@ excerpt:
 categories:
     - posts
 header:
-    image: /assets/images/danah_boyd_eff.jpeg
+    overlay_image: /assets/images/danah_boyd_eff.jpeg
+    overlay_filter: 0.5
     image_description: "danah boyd accepts her EFF award"
     caption: "Courtesy of danah boyd"
     teaser: /assets/images/danah_boyd_eff_thumbnail.gif

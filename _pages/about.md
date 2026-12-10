@@ -7,7 +7,8 @@ author_profile: false
 date: 2016-06-20
 last_modified_at: 2026-08-03 14:04:37
 header:
-    image: /assets/images/banner.png
+    overlay_image: /assets/images/banner.png
+    overlay_filter: 0.5
     teaser: /assets/images/banner.png
 ---
 

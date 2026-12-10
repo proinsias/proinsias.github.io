@@ -6,9 +6,6 @@ last_modified_at: 2026-01-26 00:08:29
 categories:
     - stoicism
 header:
-    image: /assets/images/what-you-should-focus-on.png
-    image_description: "What you should focus on"
-    caption: "The secret to a good life: focus"
     teaser: /assets/images/what-you-should-focus-on-thumbnail.png
 excerpt: >-
     Stoicism emphasizes focusing on the controllable aspects of our lives and
@@ -25,6 +22,10 @@ tags:
 <small>**tl;dr** Stoicism emphasizes focusing on the controllable aspects of our
 lives and accepting the uncontrollable. Applying this philosophy can help us in
 our pursuit of a good life.</small>
+
+<img src="/assets/images/what-you-should-focus-on.png"
+alt="What you should focus on: things that matter, things you can control"
+width="600" class="align-center">
 
 Given my first name, it's probably not surprising that I am familiar with the
 Serenity Prayer:

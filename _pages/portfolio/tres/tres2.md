@@ -3,7 +3,8 @@ title: "TrES-2: Most Massive Nearby Transiting Exoplanet"
 layout: single
 excerpt: "The first known transiting planet in the Kepler field"
 header:
-    image: /assets/images/Jkv.TrES-2b.png
+    overlay_image: /assets/images/Jkv.TrES-2b.png
+    overlay_filter: 0.5
     image_description: "An artist's impression of TrES-2b"
     caption: "Photo credit: John Van Vliet 2020"
     teaser: /assets/images/Jkv.TrES-2b_thumbnail.gif

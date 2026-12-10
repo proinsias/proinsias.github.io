@@ -7,7 +7,8 @@ last_modified_at: 2025-07-25 00:48:55
 categories:
     - posts
 header:
-    image: /assets/images/handshake.jpg
+    overlay_image: /assets/images/handshake.jpg
+    overlay_filter: 0.5
     image_description: "Handshake - 2 men"
     caption: "Handshake (Photo credit: flazingo_photos on flickr)"
     teaser: /assets/images/handshake_thumbnail.gif

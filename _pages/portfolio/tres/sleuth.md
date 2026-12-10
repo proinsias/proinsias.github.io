@@ -6,7 +6,8 @@ permalink: /portfolio/tres/sleuth.html
 categories:
     - tres
 header:
-    image: /assets/images/sleuth.jpg
+    overlay_image: /assets/images/sleuth.jpg
+    overlay_filter: 0.5
     image_description: "Sleuth: The Palomar Planet Finder"
     teaser: /assets/images/sleuth_thumbnail.gif
 date: 2022-11-19

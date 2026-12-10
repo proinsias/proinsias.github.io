@@ -7,7 +7,8 @@ excerpt: Cross-pollination at its best
 categories:
     - posts
 header:
-    image: /assets/images/urban_astronomy.png
+    overlay_image: /assets/images/urban_astronomy.png
+    overlay_filter: 0.5
     image_description:
         "An example of an Urban Observatory deployment of a Visible
         Near-Infrared Hyperspectral camera"
