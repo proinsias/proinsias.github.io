@@ -7,7 +7,7 @@ last_modified_at: 2025-05-13 00:33:19
 categories:
     - til
 tags:
-    - macos
+    - mac
     - nix
     - til
 ---

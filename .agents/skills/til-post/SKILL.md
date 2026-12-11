@@ -43,7 +43,7 @@ push, or open a PR: publishing is the user's call.
     title: "Tool: What you learned"
     excerpt: One short phrase
     date: YYYY-MM-DD
-    # Uncomment in step 6 once the user picks an image:
+    # Uncomment in step 6 once an image passes the gates:
     # header:
     #     overlay_image: /assets/images/<slug>.jpg
     #     overlay_filter: 0.5
@@ -70,7 +70,8 @@ push, or open a PR: publishing is the user's call.
     Leave out `last_modified_at`; a pre-commit hook adds it. Indent YAML lists
     four spaces, as in existing posts. See [examples](references/examples.md).
 
-6. **Suggest an image.** Present candidates; never apply one unprompted.
+6. **Add an image.** Always attempt this step; it is never optional. Search,
+   gate, and apply the best passing candidate without waiting for the user.
     - **Search** Wikimedia Commons only: WebSearch with
       `allowed_domains: ["commons.wikimedia.org"]`. Use one or two concrete
       visual metaphors for the topic (a stuck state, the tool's physical
@@ -84,10 +85,14 @@ push, or open a PR: publishing is the user's call.
       is a `cover` background centred behind the title, so the subject must
       survive a centre crop and the middle must be calm enough for white text.
       Skip diagrams and infographics.
-    - **Present, don't apply.** Show 3 candidates, each with its file-page link,
-      license and author, then wait for the user's pick. If fewer than 3 pass
-      the gates, show those and say so.
-    - **On pick, apply this recipe:**
+    - **Apply the best, list the rest.** Choose the passing candidate whose
+      subject best survives a centre crop. Apply it, then list up to two
+      alternates in the final reply, each with its file-page link, license and
+      author, so the user can swap. If none pass the gates, or the download or
+      `magick` step fails, publish the draft without a header, leave the
+      `header:` block commented out, and say why in the final reply. Never relax
+      a gate to find an image.
+    - **Apply this recipe:**
         1. Download the API's 1280px `thumburl` to `assets/images/<slug>.jpg`.
         2. Make the thumbnail:
            `magick assets/images/<slug>.jpg -resize 90x90^ -gravity center -extent 90x90 assets/images/<slug>-thumbnail.jpg`
@@ -97,16 +102,23 @@ push, or open a PR: publishing is the user's call.
            `caption` credits the author (linked to the file page) and the
            license (linked to `LicenseUrl`); `image_description` says what the
            image shows.
-7. **Self-check:**
+7. **Humanize.** Always call the `humanizer` skill on the draft with the Skill
+   tool; it is never optional. Run it before the self-check so the checks cover
+   the final text. Tell it to edit only the prose and to leave the front matter,
+   code blocks, links, `{% raw %}` blocks and footer untouched. Apply its edits
+   to the file.
+8. **Self-check:**
     - `til` appears in both `categories` and `tags`
     - no body line over 80 columns (code blocks excepted)
     - Liquid syntax is wrapped in `{% raw %}`
     - every link came from the user or a fetched page
     - `tail -n 1 <file>` prints the footer exactly; add it if missing
-    - if an image was applied: `header` uses `overlay_image` with
-      `overlay_filter`, the credit link and license link are in `caption`, both
-      image files exist, and `file` shows the expected sizes (1280 pixels wide
-      for `<slug>.jpg`, 90 x 90 for `<slug>-thumbnail.jpg`)
-8. **Build:** `bundle exec jekyll build`; fix any error it reports.
-9. **Report:** the file path, unverified claims, and that the footer was added.
-   Optionally suggest the `humanizer` skill for a prose pass.
+    - an image was applied, or the reply says why none was. If applied: `header`
+      uses `overlay_image` with `overlay_filter`, the credit link and license
+      link are in `caption`, both image files exist, and `file` shows the
+      expected sizes (1280 pixels wide for `<slug>.jpg`, 90 x 90 for
+      `<slug>-thumbnail.jpg`)
+9. **Build:** `bundle exec jekyll build`; fix any error it reports.
+10. **Report:** the file path, unverified claims, that the footer was added, the
+    image applied (or why none was) with up to two alternates, and what the
+    humanizer pass changed.
