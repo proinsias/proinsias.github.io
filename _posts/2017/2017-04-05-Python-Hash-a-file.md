@@ -2,7 +2,7 @@
 layout: single
 title: "Python: Hash a file"
 date: 2017-04-05
-last_modified_at: 2025-05-13 00:33:19
+last_modified_at: 2026-12-11 15:33:21
 excerpt: Using the hashlib module
 categories:
     - til
@@ -26,4 +26,5 @@ with open('file.txt', 'rb') as a_file:
 print(hash.hexdigest())
 ```
 
-Via [pythoncentral.io](http://pythoncentral.io/hashing-files-with-python/).
+Via
+[pythoncentral.io](https://web.archive.org/web/20260726011736/https://www.pythoncentral.io/hashing-files-with-python/).
