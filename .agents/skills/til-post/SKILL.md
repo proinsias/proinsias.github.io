@@ -22,6 +22,13 @@ push, or open a PR: publishing is the user's call.
   (required by `AGENTS.md`).
 - **Wrap Liquid syntax** (`{{ ... }}`, `{% ... %}`) in `{% raw %}` /
   `{% endraw %}`, including inline code. Jekyll otherwise breaks the build.
+- **Include install instructions when the post is about a tool the reader may
+  not have** (a CLI, app, or package, not a built-in like `git commit`). Put
+  them after the main example and before the footer, as one code block with the
+  package manager command. Prefer Homebrew on macOS. Confirm the package name
+  first (`brew info <name>` or `brew search <name>`); never guess it. Skip this
+  for built-ins and for posts about a flag of a tool the post assumes is
+  installed.
 - Write in first person, plainly, like telling a coworker. No hype, no filler.
 
 ## Workflow
@@ -29,8 +36,9 @@ push, or open a PR: publishing is the user's call.
 1. **Parse** the prompt: the one thing learned, any source URL, topic tags.
 2. **Check duplicates:** `rg -il "<keyword>" _posts`. Read the closest hit. If
    the topic exists, say so and offer to extend that post instead.
-3. **Verify** runnable claims by running them. List anything you could not
-   verify in the final reply.
+3. **Verify** runnable claims by running them, including the install command
+   (confirm the package exists with `brew info`; do not reinstall). List
+   anything you could not verify in the final reply.
 4. **Pick a size.** Short (default): about 50-150 words. Standard: 150-300
    words, adding the problem and context. Title form `Tool: What you learned`
    (for example `Git: Create an empty commit`).
