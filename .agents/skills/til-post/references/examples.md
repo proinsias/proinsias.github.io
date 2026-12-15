@@ -34,7 +34,7 @@ Via
 
 ## Standard, link-based discovery
 
-From `_posts/2026/2026-12-01-use-multiple-claude-accounts-with-mise.md`:
-open with the personal problem, explain the mechanism, show the config
-(wrapped in `{% raw %}` because it contains `{{ env.HOME }}`), list short
-caveats as bullets, and end with the footer.
+From `_posts/2026/2026-12-01-use-multiple-claude-accounts-with-mise.md`: open
+with the personal problem, explain the mechanism, show the config (wrapped in
+`{% raw %}` because it contains `{{ env.HOME }}`), list short caveats as
+bullets, and end with the footer.

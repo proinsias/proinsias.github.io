@@ -10,12 +10,15 @@ tags:
     - til
 ---
 
-I've kept a [`Brewfile`](https://docs.brew.sh/Brew-Bundle-and-Brewfile) for a while to capture [homebrew](https://docs.brew.sh) formulae/casks/taps, Mac App Store apps,
-and VS Code extensions.
-TIL that it now also supports [Go](https://go.dev/), [Cargo](https://crates.io/), [npm](https://www.npmjs.com/), [uv](https://docs.astral.sh/uv/), [Flatpak](https://flatpak.org/), [krew](https://krew.sigs.k8s.io/)
-and [WinGet](https://github.com/microsoft/winget-cli) packages.
-`brew bundle` can then install what would have needed separate `go install`, `cargo install`, and/or
-`uv tool install` calls.
+I've kept a [`Brewfile`](https://docs.brew.sh/Brew-Bundle-and-Brewfile) for a
+while to capture [homebrew](https://docs.brew.sh) formulae/casks/taps, Mac App
+Store apps, and VS Code extensions. TIL that it now also supports
+[Go](https://go.dev/), [Cargo](https://crates.io/),
+[npm](https://www.npmjs.com/), [uv](https://docs.astral.sh/uv/),
+[Flatpak](https://flatpak.org/), [krew](https://krew.sigs.k8s.io/) and
+[WinGet](https://github.com/microsoft/winget-cli) packages. `brew bundle` can
+then install what would have needed separate `go install`, `cargo install`,
+and/or `uv tool install` calls.
 
 For example:
 

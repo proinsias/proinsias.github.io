@@ -3,7 +3,7 @@ layout: single
 title: "GitHub: Add Emoji To GitHub Repository Description"
 excerpt: A workaround for the limited unicode set
 date: 2017-02-02
-last_modified_at: 2025-05-13 00:33:19
+last_modified_at: 2026-12-11 15:33:21
 categories:
     - til
 tags:
@@ -30,7 +30,7 @@ it will show up like so:
 ![memo-emoji](http://i.imgur.com/yxRwmkW.png)
 
 Check out this
-[Emoji Cheat Sheet](https://web.archive.org/web/20261120190220/https://www.webfx.com/tools/emoji-cheat-sheet/) for the
-names of all recognized emojis.
+[Emoji Cheat Sheet](https://web.archive.org/web/20261120190220/https://www.webfx.com/tools/emoji-cheat-sheet/)
+for the names of all recognized emojis.
 
 Via [jbranchaud/til](https://github.com/jbranchaud/til).
