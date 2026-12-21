@@ -25,7 +25,7 @@ title: Looking for data in all the right places...
 title_separator: "-"
 subtitle: # site tagline that appears below site title in masthead
 name: Francis T. O'Donovan
-copyright: Francis T. O'Donovan # footer copyright holder
+copyright: "Francis T. O'Donovan" # footer copyright holder
 description: >-
   Francis O'Donovan's home on the web: notes on data science, Python,
   healthcare, and stoicism.
@@ -110,7 +110,7 @@ baidu_site_verification:
 #   app_id:
 #   publisher:
 og_image: /assets/images/bio-photo.jpg # Open Graph/Twitter default site image
-og_image_alt: Portrait of Francis T. O'Donovan # Alt text for og_image
+og_image_alt: "Portrait of Francis T. O'Donovan" # Alt text for og_image
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -156,13 +156,13 @@ author:
       icon: fas fa-fw fa-link
       url: https://proinsias.github.io/
     - label: Email
-      icon: fas fa-fw fa-square-envelope
+      icon: "fas fa-fw fa-square-envelope"
       url: https://mailhide.io/e/fTv414zF/
     - label: GitHub
       icon: fab fa-fw fa-github
       url: https://github.com/proinsias/
     - label: Google Scholar
-      icon: fab fa-fw fa-google-scholar
+      icon: "fab fa-fw fa-google-scholar"
       url: https://scholar.google.com/citations?user=iWEMh04AAAAJ&hl=en
     - label: Instagram
       icon: fab fa-fw fa-instagram
@@ -177,7 +177,7 @@ author:
       icon: fab fa-fw fa-medium
       url: https://medium.com/@proinsias
     - label: ORCiD
-      icon: fab fa-fw fa-orcid
+      icon: "fab fa-fw fa-orcid"
       url: https://orcid.org/0000-0002-4858-6106
     - label: ResearchGate
       icon: fab fa-fw fa-researchgate
@@ -186,10 +186,10 @@ author:
       icon: fab fa-fw fa-stack-overflow
       url: https://stackoverflow.com/users/1257318/proinsias/
     - label: Mastodon
-      icon: fab fa-fw fa-mastodon
+      icon: "fab fa-fw fa-mastodon"
       url: https://twit.social/@francis
     - label: Keyoxide
-      icon: fas fa-fw fa-key
+      icon: "fas fa-fw fa-key"
       url: https://keyoxide.org/francis.odonovan@gmail.com
 
 # Site Footer
@@ -211,7 +211,7 @@ exclude:
   - .jekyll-assets-cache
   - .sass-cache
   - /bin
-  - AGENTS.md
+  - "AGENTS.md"
   - Capfile
   - CHANGELOG
   - CLAUDE.md
@@ -223,8 +223,8 @@ exclude:
   - gulpfile.js
   - LICENSE
   - log
-  - lychee.toml
-  - mise.toml
+  - "lychee.toml"
+  - "mise.toml"
   - node_modules
   - package.json
   - Rakefile
@@ -233,7 +233,7 @@ exclude:
   - /test # Ignore Minimal Mistakes /test.
   - tmp
   - vendor
-  - vhs_tapes
+  - "vhs_tapes"
   - "*.sublime-project"
   - "*.sublime-workspace"
 
