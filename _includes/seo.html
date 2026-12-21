@@ -155,7 +155,7 @@
       "description": {{ seo_description | jsonify }},
       "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
       "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
-      "inLanguage": {{ site.locale | default: "en-US" | jsonify }},
+      "inLanguage": {{ locale | default: "en-US" | jsonify }},
       {% if schema_image != "" %}"image": {{ schema_image | jsonify }},{% endif %}
       {% if page.tags.size > 0 %}"keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
       {% if page.categories.size > 0 %}"articleSection": {{ page.categories | first | jsonify }},{% endif %}
@@ -174,7 +174,7 @@
           "url": {{ '/' | absolute_url | jsonify }},
           "name": {{ site.title | jsonify }},
           "description": {{ site.description | strip_newlines | strip | jsonify }},
-          "inLanguage": {{ site.locale | default: "en-US" | jsonify }},
+          "inLanguage": {{ locale | default: "en-US" | jsonify }},
           "publisher": { "@id": {{ '/#person' | absolute_url | jsonify }} }
         }
       ]
