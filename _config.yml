@@ -24,6 +24,7 @@ locale: en-US
 title: Looking for data in all the right places...
 title_separator: "-"
 subtitle: # site tagline that appears below site title in masthead
+masthead_title: "Francis T. O'Donovan" # header text; title above stays in <title> tags
 name: Francis T. O'Donovan
 copyright: "Francis T. O'Donovan" # footer copyright holder
 description: >-
@@ -47,7 +48,7 @@ comments:
   # false (default), "disqus", "discourse", "facebook", "staticman",
   # "staticman_v2", "utterances", "custom"
   # yamllint disable-line rule:line-length
-  provider: facebook
+  provider: false # Facebook comments were never set up (no appid)
   disqus:
     # yamllint disable-line rule:line-length
     # https://help.disqus.com/customer/portal/articles/466208-what-s-a-shortname-
@@ -148,7 +149,7 @@ author:
   name: Francis T. O'Donovan
   avatar: /assets/images/bio-photo.jpg
   # yamllint disable-line rule:line-length
-  bio: Data Scientist – Planet discoverer, researcher, developer, geek.
+  bio: "Senior Staff Data Scientist at Pearl Health. Former exoplanet astronomer, researcher, developer, geek."
   location: Boston, MA
   fediverse: "@francis@twit.social" # fediverse:creator meta tag
   links:
