@@ -1,0 +1,129 @@
+// Site header and footer.
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 18px;
+}
+
+.site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px clamp(14px, 3vw, 28px);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    a[aria-current='page'] {
+        color: var(--accent);
+    }
+}
+
+.icon-button {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+
+    &:hover {
+        border-color: var(--accent);
+    }
+}
+
+.site-footer {
+    margin-top: clamp(96px, 12vw, 140px);
+    border-top: 1px solid var(--line);
+}
+
+.site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 48px 24px;
+}
+
+.site-footer__who {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    img {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.site-footer__name {
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.site-footer__role {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+.site-footer__copy {
+    margin-block: 0 40px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}

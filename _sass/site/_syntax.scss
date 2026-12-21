@@ -1,0 +1,153 @@
+// Rouge syntax highlighting, tuned to the site palette. Every colour keeps
+// at least 4.5:1 contrast on the dark code panel (--code-panel) over the
+// lightest part of the background.
+
+$syntax-text: #ece8df;
+$syntax-comment: #c0beb5;
+$syntax-keyword: #f0b45a; // accent
+$syntax-string: #7cc7bb; // teal
+$syntax-number: #f7b39c;
+$syntax-name: #b9c2ff;
+$syntax-builtin: #e6c98f;
+$syntax-error: #ff9d9d;
+
+.highlight {
+    color: $syntax-text;
+
+    .c,
+    .ch,
+    .cd,
+    .cm,
+    .cpf,
+    .c1,
+    .cs {
+        color: $syntax-comment;
+        font-style: italic;
+    } // comments
+    .cp {
+        color: $syntax-keyword;
+    } // preprocessor
+    .err {
+        color: $syntax-error;
+    }
+    .gd {
+        color: $syntax-error;
+    } // diff: deleted
+    .gi {
+        color: $syntax-string;
+    } // diff: inserted
+    .gh,
+    .gu {
+        color: $syntax-name;
+        font-weight: 600;
+    } // diff headings
+    .ge {
+        font-style: italic;
+    }
+    .gs {
+        font-weight: 600;
+    }
+    .gp {
+        color: $syntax-comment;
+        user-select: none;
+    } // shell prompt
+    .go {
+        color: $syntax-comment;
+    } // program output
+    .k,
+    .kc,
+    .kd,
+    .kn,
+    .kp,
+    .kr,
+    .kv {
+        color: $syntax-keyword;
+    } // keywords
+    .kt {
+        color: $syntax-builtin;
+    } // types
+    .o,
+    .ow {
+        color: $syntax-keyword;
+    } // operators
+    .m,
+    .mb,
+    .mf,
+    .mh,
+    .mi,
+    .il,
+    .mo,
+    .mx {
+        color: $syntax-number;
+    } // numbers
+    .s,
+    .sa,
+    .sb,
+    .sc,
+    .dl,
+    .sd,
+    .s2,
+    .se,
+    .sh,
+    .si,
+    .sx,
+    .sr,
+    .s1,
+    .ss {
+        color: $syntax-string;
+    } // strings
+    .na {
+        color: $syntax-builtin;
+    } // attributes
+    .nb,
+    .bp {
+        color: $syntax-builtin;
+    } // builtins
+    .nc,
+    .nn {
+        color: $syntax-name;
+    } // classes, namespaces
+    .nd {
+        color: $syntax-keyword;
+    } // decorators
+    .ne {
+        color: $syntax-error;
+    } // exceptions
+    .nf,
+    .fm {
+        color: $syntax-name;
+    } // functions
+    .nl {
+        color: $syntax-name;
+    } // labels
+    .nt {
+        color: $syntax-keyword;
+    } // tags
+    .nv,
+    .vc,
+    .vg,
+    .vi,
+    .vm {
+        color: $syntax-number;
+    } // variables
+    .w {
+        color: $syntax-text;
+    }
+
+    // Line numbers, when a block uses them.
+    .lineno,
+    .gutter {
+        color: $syntax-comment;
+        user-select: none;
+    }
+
+    table {
+        margin: 0;
+        border: 0;
+    }
+
+    td {
+        padding: 0;
+        border: 0;
+    }
+}

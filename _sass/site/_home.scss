@@ -1,0 +1,211 @@
+// Home page: hero, post list and research cards.
+
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    padding-block: clamp(56px, 9vw, 96px) 64px;
+}
+
+.hero__copy {
+    flex: 999 1 560px;
+    min-width: 0;
+
+    .kicker {
+        margin-bottom: 28px;
+        letter-spacing: 0.16em;
+    }
+}
+
+.hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(56px, 8vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+
+    em {
+        color: var(--accent);
+    }
+}
+
+.hero__lede {
+    max-width: 600px;
+    margin: 32px 0 0;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--text-soft);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 40px;
+}
+
+.hero__art {
+    flex: 1 1 320px;
+    max-width: 440px;
+    margin: 0;
+}
+
+.transit__planet {
+    fill: var(--ground);
+}
+
+.transit__label {
+    fill: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.section {
+    padding-top: clamp(80px, 10vw, 120px);
+}
+
+// Post list (home page, archives and search results).
+.post-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+
+.post-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.post-row__meta {
+    display: flex;
+    flex: 0 0 180px;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.post-row__kind {
+    color: var(--teal);
+}
+
+.post-row__main {
+    flex: 999 1 420px;
+    min-width: 0;
+}
+
+.post-row__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(26px, 3.2vw, 34px);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.post-row__dek {
+    margin: 8px 0 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text-soft);
+}
+
+.post-list--compact {
+    .post-row {
+        padding-block: 16px;
+    }
+
+    .post-row__meta {
+        flex-basis: 240px;
+        flex-direction: row;
+        gap: 16px;
+        padding-top: 6px;
+        white-space: nowrap;
+    }
+
+    .post-row__title {
+        font-size: clamp(22px, 2.4vw, 26px);
+    }
+}
+
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+.pager__all {
+    color: var(--accent);
+}
+
+// Research cards: the whole card is clickable through its title link.
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    position: relative;
+    flex: 1 1 300px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    transition: border-color 0.15s ease;
+
+    &:hover,
+    &:focus-within {
+        border-color: var(--accent);
+    }
+}
+
+.card__label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--teal);
+}
+
+.card__title {
+    margin: 16px 0 10px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.1;
+
+    a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+}
+
+.card__text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text-soft);
+}
