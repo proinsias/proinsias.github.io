@@ -24,7 +24,7 @@ locale: en-US
 title: Looking for data in all the right places...
 title_separator: "-"
 subtitle: # site tagline that appears below site title in masthead
-masthead_title: Francis T. O'Donovan # header text; title above stays in <title> tags
+masthead_title: "Francis T. O'Donovan" # header text; title above stays in <title> tags
 name: Francis T. O'Donovan
 description: >-
   Francis O'Donovan's home on the web: notes on data science, Python,
@@ -146,9 +146,7 @@ author:
   name: Francis T. O'Donovan
   avatar: /assets/images/bio-photo.jpg
   # yamllint disable-line rule:line-length
-  bio: >-
-    Senior Staff Data Scientist at Pearl Health. Former exoplanet astronomer,
-    researcher, developer, geek.
+  bio: "Senior Staff Data Scientist at Pearl Health. Former exoplanet astronomer, researcher, developer, geek."
   location: Boston, MA
   links:
     - label: Website
