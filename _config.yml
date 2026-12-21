@@ -23,7 +23,7 @@ remote_theme: mmistakes/minimal-mistakes@4.28.0
 locale: en-US
 title: Looking for data in all the right places...
 title_separator: "-"
-subtitle: Looking for data in all the right places... # tagline below the masthead title
+subtitle: # site tagline that appears below site title in masthead
 masthead_title: Francis T. O'Donovan # header text; title above stays in <title> tags
 name: Francis T. O'Donovan
 description: >-

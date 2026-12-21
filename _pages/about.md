@@ -1,11 +1,11 @@
 ---
 title: "About Francis O'Donovan"
 layout: single
-excerpt: "Data Scientist – Planet discoverer, researcher, developer, geek."
+excerpt: "Senior Staff Data Scientist at Pearl Health. Former exoplanet astronomer, researcher, developer, geek."
 permalink: /about/
 author_profile: false
 date: 2016-06-20
-last_modified_at: 2026-08-03 14:04:37
+last_modified_at: 2026-12-21 15:36:00
 header:
     overlay_image: /assets/images/banner.png
     overlay_filter: 0.5
