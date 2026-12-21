@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{%- comment -%}
+  Shared frame for the archive pages (posts by year, category and tag).
+  The page's own layout (posts, categories or tags) supplies `content`.
+{%- endcomment -%}
+{%- assign archive_links = "Posts by year|/posts/,Categories|/categories/,Tags|/tags/,Search|/search/" | split: "," -%}
+<div class="archive wrap">
+  <header class="archive__head">
+    <p class="eyebrow"><span class="eyebrow__num">{{ site.posts.size }}</span>POSTS SINCE {{ site.posts.last.date | date: "%Y" }}</p>
+    <h1 class="section__title">{{ page.title }}</h1>
+    <nav class="pills" aria-label="Browse the archive">
+      {%- for link in archive_links %}
+      {%- assign parts = link | split: "|" %}
+      {%- assign href = parts[1] | relative_url %}
+      <a class="pill{% if page.url == parts[1] %} pill--active{% endif %}" href="{{ href }}"{% if page.url == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
+  {{ content }}
+</div>

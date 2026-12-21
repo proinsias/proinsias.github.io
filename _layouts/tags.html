@@ -1,0 +1,7 @@
+---
+layout: archive
+---
+{%- comment -%} Posts grouped by tag, biggest tag first. {%- endcomment -%}
+{%- capture sorted -%}{% for t in site.tags %}{{ 900000 | minus: t[1].size }}§{{ t[0] }}¦{% endfor %}{%- endcapture -%}
+{%- assign keys = sorted | split: "¦" | sort -%}
+{% include taxonomy.html keys=keys collection=site.tags %}

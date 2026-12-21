@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- comment -%}
+  Home page. The first page shows the hero, the latest posts and the
+  research cards; /page2/ onwards shows only the paginated post list.
+  Hero copy lives in index.html's front matter; the research cards live
+  in _data/research.yml.
+{%- endcomment -%}
+{%- assign first_page = true -%}
+{%- if paginator.page and paginator.page > 1 -%}{%- assign first_page = false -%}{%- endif -%}
+{%- assign posts_url = '/posts/' | relative_url -%}
+
+{%- if first_page %}
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    {%- if page.hero.kicker %}<p class="kicker kicker--accent">{{ page.hero.kicker | upcase }}</p>{% endif %}
+    <h1 class="hero__title" id="hero-title">{{ page.hero.title }} {% if page.hero.title_em %}<em>{{ page.hero.title_em }}</em>{% endif %}</h1>
+    {%- if page.hero.lede %}<p class="hero__lede">{{ page.hero.lede }}</p>{% endif %}
+    <div class="hero__actions">
+      <a class="button button--solid" href="#latest">Read the latest</a>
+      <a class="button" href="{{ '/about/' | relative_url }}">About me</a>
+    </div>
+  </div>
+  <figure class="hero__art">
+    {% include transit.svg %}
+  </figure>
+</section>
+{%- endif %}
+
+<section class="section wrap" id="latest" aria-labelledby="latest-title">
+  <p class="eyebrow"><span class="eyebrow__num">01</span>LATEST WRITING{% unless first_page %} · PAGE {{ paginator.page }} OF {{ paginator.total_pages }}{% endunless %}</p>
+  <h2 class="section__title" id="latest-title">Small notes. <em>Kept on purpose.</em></h2>
+  {% include post-list.html posts=paginator.posts %}
+  <nav class="pager" aria-label="Pagination">
+    {%- if paginator.previous_page %}
+    <a href="{{ paginator.previous_page_path | relative_url }}" rel="prev">← NEWER</a>
+    {%- endif %}
+    <a class="pager__all" href="{{ posts_url }}">ALL {{ site.posts.size }} POSTS →</a>
+    {%- if paginator.next_page %}
+    <a href="{{ paginator.next_page_path | relative_url }}" rel="next">OLDER →</a>
+    {%- endif %}
+  </nav>
+</section>
+
+{%- if first_page and site.data.research %}
+<section class="section wrap" id="research" aria-labelledby="research-title">
+  <p class="eyebrow"><span class="eyebrow__num">02</span>RESEARCH AND WORK</p>
+  <h2 class="section__title" id="research-title">From transits <em>to patient flow.</em></h2>
+  <div class="cards">
+    {%- for item in site.data.research %}
+    <article class="card">
+      <p class="card__label">{{ item.label | upcase }}</p>
+      <h3 class="card__title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+      <p class="card__text">{{ item.text }}</p>
+    </article>
+    {%- endfor %}
+  </div>
+  <a class="more-link" href="{{ '/portfolio/' | relative_url }}">THE FULL PORTFOLIO →</a>
+</section>
+{%- endif %}

@@ -1,0 +1,28 @@
+{%- comment -%}
+  A list of posts: date and category on the left, title and dek on the right.
+
+  include.posts    the posts to list
+  include.compact  true for the archive pages: smaller titles, no dek
+{%- endcomment -%}
+<ol class="post-list{% if include.compact %} post-list--compact{% endif %}" role="list">
+  {%- for post in include.posts %}
+  {%- assign dek = post.excerpt | strip -%}
+  {%- if dek contains "<p" -%}
+    {%- assign dek = dek | strip_html | truncatewords: 30 -%}
+  {%- else -%}
+    {%- assign dek = dek | strip_html | strip | escape -%}
+  {%- endif %}
+  <li class="post-row">
+    <div class="post-row__meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" | upcase }}</time>
+      {%- if post.categories.size > 0 %}<span class="post-row__kind">{{ post.categories.first | upcase }}</span>{% endif %}
+    </div>
+    <div class="post-row__main">
+      <h3 class="post-row__title"><a href="{{ post.url | relative_url }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a></h3>
+      {%- unless include.compact %}{% if dek != "" %}
+      <p class="post-row__dek">{{ dek }}</p>
+      {%- endif %}{% endunless %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

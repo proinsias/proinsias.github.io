@@ -1,0 +1,32 @@
+---
+---
+{%- comment -%}
+  Base layout for the whole site. Every other layout builds on this one.
+  It loads the fonts, the stylesheet, the SEO metadata and the site chrome
+  (header and footer); the page body arrives as `content`.
+{%- endcomment -%}
+<!doctype html>
+<html lang="{{ site.locale | default: 'en-US' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    {% include seo.html %}
+    <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title | escape }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+    {% include analytics.html %}
+    {% include head/custom.html %}
+  </head>
+  <body class="layout--{{ page.layout | default: 'default' }}">
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% include site-header.html %}
+    <main id="main">
+      {{ content }}
+    </main>
+    {% include site-footer.html %}
+  </body>
+</html>

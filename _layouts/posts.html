@@ -1,0 +1,16 @@
+---
+layout: archive
+---
+{%- comment -%} Every post, newest first, grouped under its year. {%- endcomment -%}
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+<nav class="pills pills--small" aria-label="Jump to a year">
+  {%- for year in years %}
+  <a class="pill" href="#{{ year.name }}">{{ year.name }}</a>
+  {%- endfor %}
+</nav>
+{%- for year in years %}
+<section class="archive__group" id="{{ year.name }}" aria-labelledby="year-{{ year.name }}">
+  <h2 class="archive__group-title" id="year-{{ year.name }}">{{ year.name }} <span class="count">{{ year.items.size }}</span></h2>
+  {% include post-list.html posts=year.items compact=true %}
+</section>
+{%- endfor %}
