@@ -37,24 +37,31 @@ If `git status` shows the local branch is behind `origin/master`, run
   `github.event.pull_request.user.login == 'proinsias'` — preserve these guards,
   never weaken them
 
+## Site Design
+
+- The site uses its own layouts, not a theme: `_layouts/`, `_includes/`,
+  `_sass/site/` (styles, with colours and fonts in `_tokens.scss`),
+  `assets/css/main.scss` and `assets/js/main.js`.
+- Header and footer links live in `_data/navigation.yml`; the home page's
+  research cards live in `_data/research.yml`; the hero copy lives in
+  `index.html`'s front matter.
+- Posts and pages use `layout: single`. Category and tag pages link to
+  `/categories/#<slug>` and `/tags/#<slug>`; keep those anchors stable.
+- Keep text contrast at WCAG AA (4.5:1) against `$ground` when changing
+  colours.
+
 ## Post and Page Images
 
-- **Use `overlay_image`, never `header.image`, for hero images.** Minimal
-  Mistakes stretches `header.image` to the full page width at its native aspect
-  ratio, so a 4:3 photo fills a wide monitor. `overlay_image` is a CSS
-  `background-size: cover` backdrop whose height follows the title text, so any
-  aspect ratio works.
-- **Always add `overlay_filter: 0.5`.** The title is drawn in white over the
-  image; without the filter, light photos make it unreadable.
+- **Set the hero with `header.overlay_image`.** It is shown under the title,
+  full column width, cropped to at most 460 px tall with `object-fit: cover`.
+- **Always set `image_description`.** It is the hero's alt text.
 - **Pick a landscape photo, at least 1280 px wide, under about 250 KB** (JPEG
-  quality 75-85 or WebP). `cover` crops to the centre, so keep the subject near
-  the middle and prefer a calm area where the title will sit.
+  quality 75-85 or WebP). The crop keeps the centre, so keep the subject near
+  the middle.
 - **Keep text-heavy graphics out of the hero.** Diagrams and infographics get
-  cropped and have the title drawn over their own labels. Put them inline in the
-  body instead.
-- `overlay_image` renders as a background, so `image_description` is not used as
-  alt text. Keep it anyway as the record of what the image shows.
-- `caption` and `teaser` work unchanged. Make the teaser a 90x90 crop.
+  cropped. Put them inline in the body instead.
+- `caption` (Markdown) shows under the hero. `teaser` is kept for social cards;
+  make it a 90x90 crop. `overlay_filter` is no longer used and can be left out.
 
 ## AI Disclosure
 
