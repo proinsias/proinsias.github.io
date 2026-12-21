@@ -1,33 +1,35 @@
-<!doctype html>
 <!-- start custom head snippets -->
 
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
 <link
     rel="apple-touch-icon"
     sizes="180x180"
-    href="/assets/images/apple-touch-icon.png"
+    href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}"
 />
 <link
     rel="icon"
     type="image/png"
     sizes="32x32"
-    href="/assets/images/favicon-32x32.png"
+    href="{{ '/assets/images/favicon-32x32.png' | relative_url }}"
 />
 <link
     rel="icon"
     type="image/png"
     sizes="16x16"
-    href="/assets/images/favicon-16x16.png"
+    href="{{ '/assets/images/favicon-16x16.png' | relative_url }}"
 />
-<link rel="manifest" href="/assets/images/site.webmanifest" />
+<link rel="manifest" href="{{ '/assets/images/site.webmanifest' | relative_url }}" />
 <link
     rel="mask-icon"
-    href="/assets/images/safari-pinned-tab.svg"
+    href="{{ '/assets/images/safari-pinned-tab.svg' | relative_url }}"
     color="#5bbad5"
 />
-<link rel="shortcut icon" href="/assets/images/favicon.ico" />
+<link rel="shortcut icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" />
 <meta name="msapplication-TileColor" content="#da532c" />
-<meta name="msapplication-config" content="/assets/images/browser_config.xml" />
+<meta
+    name="msapplication-config"
+    content="{{ '/assets/images/browser_config.xml' | relative_url }}"
+/>
 <meta name="theme-color" content="#ffffff" />
 
 <!-- end custom head snippets -->
