@@ -45,6 +45,11 @@ If `git status` shows the local branch is behind `origin/master`, run
 - Header and footer links live in `_data/navigation.yml`; the home page's
   research cards live in `_data/research.yml`; the hero copy lives in
   `index.html`'s front matter.
+- The About page uses `layout: about`. All its copy (hero, timeline, toolkit,
+  contact buttons, closing pictures) lives in `_pages/about.md`'s front
+  matter. Keep its toolkit in step with the GitHub profile README
+  (`proinsias/proinsias`). Don't name a front matter key `path`: Jekyll owns
+  `page.path`.
 - Posts and pages use `layout: single`. Category and tag pages link to
   `/categories/#<slug>` and `/tags/#<slug>`; keep those anchors stable.
 - Keep text contrast at WCAG AA (4.5:1) against `$ground` when changing

@@ -1,93 +1,107 @@
 ---
 title: "About Francis O'Donovan"
-layout: single
+layout: about
 excerpt: "Senior Staff Data Scientist at Pearl Health. Former exoplanet astronomer, researcher, developer, geek."
 permalink: /about/
 author_profile: false
 date: 2016-06-20
-last_modified_at: 2026-12-21 15:36:00
+last_modified_at: 2026-12-24 19:30:00
 header:
-    overlay_image: /assets/images/banner.png
-    overlay_filter: 0.5
+    # The About page has no hero image; these keep its social card the same.
+    og_image: /assets/images/banner.png
     teaser: /assets/images/banner.png
+
+# Everything below drives _layouts/about.html. Edit the copy here.
+hero:
+    kicker: "Boston, MA · He/Him"
+    greeting: "Hey there"
+    name: "I'm Francis."
+    lede: >-
+        A planet discoverer turned healthcare data scientist. I'm a Senior Staff
+        Data Scientist at Pearl Health, where we help providers deliver
+        proactive, high-quality care, and get rewarded for keeping patients
+        healthy.
+    roles:
+        - "🔭 Planet discoverer"
+        - "👨‍🔬 Researcher"
+        - "💻 Developer"
+        - "🕷️ Geek"
+
+# The path, oldest first, in the order of the portfolio page.
+journey:
+    - label: "Astrophysics · Masters"
+      title: "Weighing a black hole"
+      text: >-
+          At the National University of Ireland, Cork, I used the first high
+          signal-to-noise K-band spectrum of GRO J1655-40 to constrain the mass
+          of its black hole.
+      url: /portfolio/j1655.html
+    - label: "Astrophysics · PhD"
+      title: "Finding planets with TrES"
+      text: >-
+          My PhD thesis covered the detection and exploration of planets from
+          the Transatlantic Exoplanet Survey, three small telescopes watching
+          the sky for transits.
+      url: /portfolio/tres.html
+    - label: "Research and analytics"
+      title: "Signals in the noise"
+      text: >-
+          Research programs for DARPA and the Navy on cyber defense, space
+          situational awareness and social media, plus AI sales forecasting.
+      url: /portfolio/
+    - label: "Healthcare"
+      title: "Keeping hospitals moving"
+      text: >-
+          A medical burden index that predicts resource use, and forecasts of
+          surgical case lengths, discharges and bed demand.
+      url: /portfolio/
+    - label: "Now"
+      title: "Pearl Health"
+      text: >-
+          Senior Staff Data Scientist, helping providers deliver proactive,
+          high-quality care.
+      url: https://www.pearlhealth.com
+      current: true
+
+# Tools, grouped. Keep in step with the GitHub profile README.
+toolkit:
+    - group: "Data science, ML and big data"
+      items: ["pandas", "scikit-learn", "Jupyter", "NumPy", "SciPy", "Apache Spark"]
+    - group: "Programming"
+      items: ["Python", "Shell", "Markdown", "Java", "LaTeX", "PyCharm"]
+    - group: "Databases"
+      items: ["MySQL", "PostgreSQL", "MongoDB"]
+    - group: "Collaboration"
+      items: ["Git", "GitHub", "Bitbucket"]
+    - group: "Platforms"
+      items: ["macOS", "Ubuntu", "Docker", "AWS", "Google Cloud", "GitHub Actions"]
+
+# Contact buttons. The first one is the solid call to action.
+contact:
+    - label: "Email me"
+      url: https://mailhide.io/e/fTv414zF/
+    - label: "LinkedIn"
+      url: https://www.linkedin.com/in/francistodonovan/
+      rel_me: true
+    - label: "Mastodon"
+      url: https://twit.social/@francis
+      rel_me: true
+    - label: "Medium"
+      url: https://medium.com/@proinsias
+      rel_me: true
+    - label: "Keyoxide"
+      url: https://keyoxide.org/hkp/74b07ae5ffb55bfc2fb8b25e8dbe5f9a6519d396
+      rel_me: true
+
+# Two pictures that sum up how I think about the work.
+mottos:
+    - image: /assets/images/all_models_are_wrong.jpg
+      alt: "All models are wrong, but some are useful. George E. P. Box"
+      ratio: 1.78 # width / height, so both pictures end up the same height
+    - image: /assets/images/if_we_knew.jpg
+      alt: "If we knew what it was we were doing, it would not be called research, would it? Albert Einstein"
+      ratio: 2.13
 ---
 
-Hey there
-<img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" alt="hand wave" width="25px">,
-I'm Francis!
-
-Thanks for checking out the site of a 🔭 planet discoverer, 👨‍🔬 researcher, 💻
-developer, 🕷️ geek.
-
-## 😄 About Me
-
-- I'm a Senior Staff Data Scientist at <a href="https://www.pearlhealth.com">
-  Pearl Health</a>, where we help providers deliver proactive, high-quality
-  care, and get rewarded for keeping patients healthy.
-
-<!-- textlint-disable alex -->
-
-- Pronouns: He/Him <!-- textlint-enable alex -->
-
-- Skills:
-    - Data Science, Machine Learning, and Big Data:
-      <a href="https://pandas.pydata.org/"><img alt="pandas" src="https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://scikit-learn.org/stable/index.html"><img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://jupyter.org/"><img alt="jupyter" src="https://img.shields.io/badge/jupyter-%23F37626?logo=scikit-learn&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://numpy.org/"><img alt="numpy" src="https://img.shields.io/badge/numpy-%23013243?logo=numpy&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://www.scipy.org/"><img alt="scipy" src="https://img.shields.io/badge/scipy-8CAAE6?logo=scipy&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://spark.apache.org/"><img alt="Apache Spark" src="https://img.shields.io/badge/Apache%20Spark-E25A1C?logo=apache%20spark&logoColor=white&style=ShieldStyle"/></a>
-
-    - Programming:
-      <a href="https://www.python.org/"><img alt="python" src="https://img.shields.io/badge/python-3776AB?logo=python&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://www.gnu.org/software/bash/"><img alt="Shell Script" src="https://img.shields.io/badge/shell_script-%23121011?style=ShieldStyle&logo=gnu-bash&logoColor=white"/></a>
-      <a href="https://www.markdownguide.org/"><img alt="markdown" src="https://img.shields.io/badge/markdown-%23000000?logo=markdown&logoColor=white&style=ShieldStyle"/></a>
-      <img alt="java" src="https://img.shields.io/badge/java-%23ED8B00?logo=java&logoColor=white&style=ShieldStyle"/>
-      <a href="https://www.latex-project.org/"><img alt="LaTeX" src="https://img.shields.io/badge/latex-%23008080?logo=LaTeX&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://www.jetbrains.com/pycharm/"><img alt="PyCharm" src="https://img.shields.io/badge/PyCharm-000000?logo=PyCharm&logoColor=white&style=ShieldStyle"/></a>
-
-    - Databases:
-      <a href="https://www.mysql.com/"><img alt="mysql" src="https://img.shields.io/badge/mysql-%2300f?logo=mysql&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://www.postgresql.org/"><img alt="postgresql" src="https://img.shields.io/badge/postgres-%23316192?logo=postgresql&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://www.mongodb.com/"><img alt="mongodb" src="https://img.shields.io/badge/mongodb-%234ea94b?logo=mongodb&logoColor=white&style=ShieldStyle"/></a>
-
-    - Code Collaboration:
-      <a href="https://git-scm.com/"><img alt="git" src="https://img.shields.io/badge/git-F05032?logo=git&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://www.github.com/"><img alt="github" src="https://img.shields.io/badge/github-%23121011?logo=github&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://www.bitbucket.com/"><img alt="bitbucket" src="https://img.shields.io/badge/bitbucket-%230047B3?logo=bitbucket&logoColor=white&style=ShieldStyle"/></a>
-
-    - Platforms:
-      <a href="https://www.apple.com/"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?logo=macOS&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://ubuntu.com/"><img alt="ubuntu" src="https://img.shields.io/badge/ubuntu-E95420?logo=ubuntu&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://www.docker.com/"><img alt="docker" src="https://img.shields.io/badge/docker-2496ED?logo=docker&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://aws.amazon.com/"><img alt="Amazon AWS" src="https://img.shields.io/badge/Amazon%20AWS-232F3E?logo=Amazon%20AWS&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://cloud.google.com/"><img alt="Google Cloud" src="https://img.shields.io/badge/Google%20Cloud-4285F4?logo=Google%20Cloud&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://travis-ci.com/"><img alt="TravisCI" src="https://img.shields.io/badge/Travis%20CI-%232B2F33?logo=Travis%20CI&logoColor=white&style=ShieldStyle"/></a>
-      <a href="https://github.com/features/actions/"><img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-%232671E5?logo=GitHub%20Actions&logoColor=white&style=ShieldStyle"/></a>
-
-                          <!-- textlint-disable en-capitalization -->
-
-    and others. <!-- textlint-enable en-capitalization -->
-
-- 🧬 I support Ethical Software Licensing –
-  [DoNoHarm.org](https://firstdonoharm.dev/).
-
-## 📫 Contact Info
-
-How to reach me:
-
-<p align='center'>
-<a href="https://mailhide.io/e/fTv414zF/"><img alt="Reveal Email" src="https://img.shields.io/badge/reveal%20email-2a8?style=for-the-badge&logo=gmail&logoColor=white"></a>
-<a rel="me" href="https://keyoxide.org/hkp/74b07ae5ffb55bfc2fb8b25e8dbe5f9a6519d396"><img alt="Keyoxide" src="https://img.shields.io/badge/keyoxide-166BFF?logo=keystone&logoColor=white&style=for-the-badge"></a>
-<a rel="me" href="https://www.linkedin.com/in/francistodonovan/"><img alt="LinkedIn" src="https://img.shields.io/badge/linkedin-0077B5?logo=linkedin&logoColor=white&style=for-the-badge"></a>
-<a rel="me" href="https://medium.com/@proinsias"><img alt="Medium" src="https://img.shields.io/badge/Medium-%23000000.svg?logo=medium&logoColor=white&style=for-the-badge"></a>
-<a rel="me" href="https://twit.social/@francis"><img height="30" alt="Mastodon" src="https://img.shields.io/badge/Mastodon-6364FF?logo=mastodon&logoColor=white&style=for-the-badge"></a>
-</p>
-
-## 😜Here's a Joke for you
-
-![Jokes Card](https://readme-jokes.vercel.app/api)
-
-<img src="/assets/images/all_models_are_wrong.jpg" alt="All Models are Wrong"/>
-
-<img src="/assets/images/if_we_knew.jpg" alt="If we knew what it was we were doing"/>
+🧬 I support Ethical Software Licensing:
+[DoNoHarm.org](https://firstdonoharm.dev/).
