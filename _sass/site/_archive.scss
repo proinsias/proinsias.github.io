@@ -1,0 +1,88 @@
+// Archive pages (by year, category and tag) and the search page.
+
+.archive__head {
+    padding-block: clamp(56px, 8vw, 88px) 24px;
+
+    .section__title {
+        margin-bottom: 28px;
+    }
+}
+
+.pills--small {
+    margin-block: 8px 24px;
+
+    .pill {
+        min-height: 32px;
+        padding: 4px 12px;
+    }
+}
+
+.archive__group {
+    padding-top: 48px;
+    scroll-margin-top: 16px;
+}
+
+.archive__group-title {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.1;
+
+    .count {
+        margin-left: 8px;
+        font-size: 14px;
+    }
+}
+
+.search {
+    max-width: 760px;
+    margin-block: 16px 32px;
+}
+
+.search__label {
+    display: block;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.search__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.search__input {
+    flex: 1 1 280px;
+    min-height: 52px;
+    padding: 0 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: 26px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 18px;
+
+    &::placeholder {
+        color: var(--text-muted);
+        opacity: 0.8;
+    }
+
+    &:focus {
+        border-color: var(--accent);
+        outline: none;
+    }
+}
+
+.search__status {
+    min-height: 1.6em;
+    margin: 14px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}

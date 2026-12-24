@@ -1,0 +1,7 @@
+---
+layout: archive
+---
+{%- comment -%} Posts grouped by category, biggest category first. {%- endcomment -%}
+{%- capture sorted -%}{% for c in site.categories %}{{ 900000 | minus: c[1].size }}§{{ c[0] }}¦{% endfor %}{%- endcapture -%}
+{%- assign keys = sorted | split: "¦" | sort -%}
+{% include taxonomy.html keys=keys collection=site.categories %}

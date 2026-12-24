@@ -1,0 +1,14 @@
+{%- comment -%}
+  Responsive embedded video, kept compatible with the old theme's include:
+    {% include video id="VIDEO_ID" provider="youtube" %}
+  provider is "youtube" or "vimeo".
+{%- endcomment -%}
+{%- assign video_title = include.title | default: "Embedded video" | escape -%}
+<div class="video">
+  {%- case include.provider %}
+  {%- when "youtube" %}
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ include.id }}" title="{{ video_title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  {%- when "vimeo" %}
+  <iframe src="https://player.vimeo.com/video/{{ include.id }}?dnt=true" title="{{ video_title }}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  {%- endcase %}
+</div>

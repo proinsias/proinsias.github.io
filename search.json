@@ -1,0 +1,20 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%} Index for the search page: one entry per post. {%- endcomment -%}
+[
+{%- for post in site.posts %}
+  {%- assign dek = post.excerpt | strip -%}
+  {%- if dek contains "<p" -%}{%- assign dek = dek | strip_html -%}{%- endif %}
+  {
+    "title": {{ post.title | markdownify | strip_html | strip | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: "%b %-d, %Y" | upcase | jsonify }},
+    "iso": {{ post.date | date_to_xmlschema | jsonify }},
+    "kind": {{ post.categories.first | upcase | jsonify }},
+    "dek": {{ dek | strip_newlines | strip | truncatewords: 40 | jsonify }},
+    "tags": {{ post.tags | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]

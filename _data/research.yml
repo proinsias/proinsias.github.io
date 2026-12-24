@@ -1,0 +1,15 @@
+---
+# Cards in the home page's "Research and work" section.
+- label: "Astronomy"
+  title: "TrES: the Transatlantic Exoplanet Survey"
+  text: "A network of three small-aperture telescopes searching the sky for transiting planets."
+  url: /portfolio/tres.html
+- label: "Astronomy"
+  title: "GRO J1655-40"
+  text: "Infrared observations that constrain a black hole's mass. My first foray into astronomy research."
+  url: /portfolio/j1655.html
+- label: "Healthcare"
+  title: "Surgical case lengths"
+  text: "Accurately predicting how long operations take, to optimize OR scheduling."
+  # yamllint disable-line rule:line-length
+  url: https://web.archive.org/web/20221109153007/https://www.hospiq.com/blog/in-the-or-accuracy-in-scheduling-is-everything/

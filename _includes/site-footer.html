@@ -1,0 +1,18 @@
+{%- comment -%} Site footer: who I am, where else to find me, copyright. {%- endcomment -%}
+<footer class="site-footer">
+  <div class="site-footer__inner wrap">
+    <div class="site-footer__who">
+      <img src="{{ site.author.avatar | relative_url }}" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <p class="site-footer__name">{{ site.author.name }}</p>
+        <p class="site-footer__role">{{ site.social.job_title }} at {{ site.social.works_for.name }}</p>
+      </div>
+    </div>
+    <nav class="site-footer__links" aria-label="Elsewhere">
+      {%- for link in site.data.navigation.footer %}
+      <a href="{{ link.url | relative_url }}"{% if link.rel_me %} rel="me"{% endif %}>{{ link.title | upcase }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+  <p class="site-footer__copy wrap">© {{ site.time | date: "%Y" }} {{ site.copyright | default: site.author.name | upcase }}</p>
+</footer>

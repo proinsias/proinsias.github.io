@@ -14,5 +14,5 @@ The source code for the personal site of Francis T. O'Donovan, hosted by
 [GitHub Pages](https://pages.github.com/). You can find it at
 [proinsias.github.io](https://proinsias.github.io).
 
-It is based on the
-[Minimal Mistakes Jekyll Theme](https://github.com/mmistakes/minimal-mistakes).
+It uses its own Jekyll layouts and styles (no theme). It was originally based on
+the [Minimal Mistakes Jekyll Theme](https://github.com/mmistakes/minimal-mistakes).

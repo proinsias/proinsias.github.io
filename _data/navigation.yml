@@ -1,12 +1,35 @@
 ---
+# Header links, in order. `match` marks the link as current for any page
+# whose URL starts with it.
 main:
-  - title: "Portfolio"
-    url: /portfolio/
-  - title: "Posts"
+  - title: "Writing"
     url: /posts/
-  - title: "Categories"
-    url: /categories/
-  - title: "Tags"
-    url: /tags/
+    match: /posts/
+  - title: "TIL"
+    url: /categories/#til
+  - title: "Research"
+    url: /portfolio/
+    match: /portfolio/
   - title: "About"
     url: /about/
+    match: /about/
+
+# Footer links. `rel_me` adds rel="me" so profiles such as Mastodon can
+# verify that they link back to this site.
+footer:
+  - title: "GitHub"
+    url: https://github.com/proinsias/
+    rel_me: true
+  - title: "Scholar"
+    url: https://scholar.google.com/citations?user=iWEMh04AAAAJ&hl=en
+  - title: "LinkedIn"
+    url: https://www.linkedin.com/in/francistodonovan
+    rel_me: true
+  - title: "Mastodon"
+    url: https://twit.social/@francis
+    rel_me: true
+  - title: "ORCID"
+    url: https://orcid.org/0000-0002-4858-6106
+    rel_me: true
+  - title: "Feed"
+    url: /feed.xml

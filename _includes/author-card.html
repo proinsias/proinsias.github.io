@@ -1,0 +1,16 @@
+{%- comment -%}
+  Author card at the end of each post: photo, name, bio and every profile
+  link from `author.links` in _config.yml (links with no URL are skipped).
+{%- endcomment -%}
+<aside class="author-card" aria-label="About the author">
+  <img src="{{ site.author.avatar | relative_url }}" alt="" width="72" height="72" loading="lazy">
+  <div class="author-card__body">
+    <p class="author-card__name"><a href="{{ '/about/' | relative_url }}">{{ site.author.name }}</a></p>
+    <p class="author-card__bio">{{ site.author.bio }}</p>
+    <ul class="author-card__links" role="list">
+      {%- for link in site.author.links %}{% if link.url %}
+      <li><a href="{{ link.url }}" rel="me noopener">{{ link.label }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</aside>

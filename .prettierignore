@@ -13,3 +13,6 @@ _layouts/
 assets/js/vendor/
 assets/js/lunr/
 _sass/**/vendor/
+
+# Liquid-templated JSON, not valid JSON until Jekyll builds it
+search.json

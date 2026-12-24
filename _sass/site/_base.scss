@@ -1,0 +1,232 @@
+// Base element styles, the page background and shared helpers.
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 24px;
+}
+
+// The gradient spans the whole document: an amber glow at the top right,
+// a faint teal glow at the left and a slow fade from ground to ground-deep.
+// The glows sit at fixed offsets so they look the same on long pages.
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    background-color: var(--ground-deep);
+    background-image:
+        radial-gradient(1100px 700px at 85% -60px, rgba($accent, 0.18), transparent 70%),
+        radial-gradient(900px 800px at -10% 900px, rgba($teal, 0.08), transparent 70%),
+        linear-gradient(180deg, var(--ground) 0%, var(--ground-deep) 100%);
+    background-repeat: no-repeat;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+        color: var(--accent);
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+img,
+svg,
+video,
+iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+em {
+    font-style: italic;
+}
+
+::selection {
+    background: rgba($accent, 0.35);
+    color: var(--text);
+}
+
+// Page-width containers.
+.wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.wrap--text {
+    max-width: calc(var(--wrap-text) + 2 * var(--gutter));
+}
+
+.wrap--wide {
+    max-width: calc(1008px + 2 * var(--gutter));
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 10;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+
+    &:focus {
+        top: 16px;
+        color: var(--accent-ink);
+    }
+}
+
+// Small uppercase monospace line above titles ("POSTS · DEC 11, 2026").
+.kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 0 0 24px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+}
+
+.kicker--accent,
+.kicker__accent {
+    color: var(--accent);
+}
+
+// Section label with a numbered box ("01 LATEST WRITING").
+.eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+}
+
+.eyebrow__num {
+    padding: 3px 8px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+}
+
+.section__title {
+    margin: 20px 0 40px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 64px);
+    line-height: 1;
+
+    em {
+        color: var(--accent);
+    }
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 1px solid var(--line-strong);
+    border-radius: 24px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.button--solid {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+
+    &:hover {
+        color: var(--accent-ink);
+        filter: brightness(1.08);
+    }
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+
+    &:hover {
+        border-color: var(--accent);
+    }
+}
+
+.pill--active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.count {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    letter-spacing: 0.06em;
+}
+
+.more-link {
+    display: inline-block;
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

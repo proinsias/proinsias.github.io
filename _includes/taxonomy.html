@@ -1,0 +1,23 @@
+{%- comment -%}
+  Lists a taxonomy (categories or tags): a row of pills with counts, then
+  one section per term. Section ids are `term | slugify`, the same anchors
+  that posts link to and that the old theme used.
+
+  include.keys        array of "<900000 - count>§<term>" strings, pre-sorted
+  include.collection  site.categories or site.tags
+{%- endcomment -%}
+<nav class="pills pills--small" aria-label="Jump to a section">
+  {%- for key in include.keys %}
+  {%- assign term = key | split: "§" | last %}
+  {%- assign posts = include.collection[term] %}
+  <a class="pill" href="#{{ term | slugify }}">{{ term }} <span class="count">{{ posts.size }}</span></a>
+  {%- endfor %}
+</nav>
+{%- for key in include.keys %}
+{%- assign term = key | split: "§" | last %}
+{%- assign posts = include.collection[term] %}
+<section class="archive__group" id="{{ term | slugify }}" aria-labelledby="term-{{ term | slugify }}">
+  <h2 class="archive__group-title" id="term-{{ term | slugify }}">{{ term }} <span class="count">{{ posts.size }}</span></h2>
+  {% include post-list.html posts=posts compact=true %}
+</section>
+{%- endfor %}

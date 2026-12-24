@@ -1,0 +1,105 @@
+---
+layout: default
+---
+{%- comment -%}
+  Article layout for posts and stand-alone pages (About, Portfolio, 404).
+
+  Front matter it understands, all optional:
+    header.overlay_image / header.image  hero image shown under the title
+    header.image_description             alt text for the hero image
+    header.caption                       Markdown caption under the hero
+    toc: true                            adds an "On this page" list
+    excerpt                              one-line summary shown as the dek
+{%- endcomment -%}
+{%- assign is_post = false -%}
+{%- if page.collection == "posts" -%}{%- assign is_post = true -%}{%- endif -%}
+
+{%- comment -%}
+  An excerpt Jekyll generated holds a <p>; only show one the author wrote.
+  Front-matter excerpts are plain text, so they are escaped, not run through
+  Markdown (which would turn a flag like --foo into an en dash).
+{%- endcomment -%}
+{%- assign dek = page.excerpt | strip -%}
+{%- if dek contains "<p" -%}{%- assign dek = nil -%}{%- endif -%}
+
+{%- assign hero = page.header.overlay_image | default: page.header.image -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign wpm = site.words_per_minute | default: 200 -%}
+{%- assign read_minutes = words | divided_by: wpm -%}
+{%- if read_minutes < 1 -%}{%- assign read_minutes = 1 -%}{%- endif -%}
+
+<article class="article" itemscope itemtype="https://schema.org/{% if is_post %}BlogPosting{% else %}WebPage{% endif %}">
+  <header class="article__head wrap wrap--text">
+    {%- if is_post %}
+    <p class="kicker">
+      {%- if page.categories.size > 0 %}
+      <a class="kicker__accent" href="{{ site.category_archive.path | default: '/categories/' | relative_url }}#{{ page.categories.first | slugify }}">{{ page.categories.first | upcase }}</a>
+      {%- endif %}
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%b %-d, %Y" | upcase }}</time>
+      <span>{{ read_minutes }} MIN READ</span>
+    </p>
+    {%- endif %}
+    <h1 class="article__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
+    {%- if dek %}
+    <p class="article__dek" itemprop="description">{{ dek | escape }}</p>
+    {%- endif %}
+  </header>
+
+  {%- if hero %}
+  <figure class="article__hero wrap wrap--wide">
+    <img src="{{ hero | relative_url }}" alt="{{ page.header.image_description | default: '' | escape }}" itemprop="image" fetchpriority="high">
+    {%- if page.header.caption %}
+    <figcaption>{{ page.header.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>
+    {%- endif %}
+  </figure>
+  {%- endif %}
+
+  <div class="article__body wrap wrap--text">
+    {%- if page.toc %}
+    <nav class="toc" aria-labelledby="toc-title" data-toc hidden>
+      <p class="toc__title" id="toc-title">{{ page.toc_label | default: "On this page" }}</p>
+      <ol class="toc__list"></ol>
+    </nav>
+    {%- endif %}
+
+    <div class="prose" itemprop="articleBody">
+      {{ content }}
+    </div>
+
+    {%- if page.tags.size > 0 or page.last_modified_at %}
+    <footer class="article__meta">
+      {%- if page.tags.size > 0 %}
+      <ul class="pills" aria-label="Tags">
+        {%- for tag in page.tags %}
+        <li><a class="pill" href="{{ site.tag_archive.path | default: '/tags/' | relative_url }}#{{ tag | slugify }}" rel="tag">#{{ tag }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if page.last_modified_at %}
+      <p class="article__updated">UPDATED <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%b %-d, %Y" | upcase }}</time></p>
+      {%- endif %}
+    </footer>
+    {%- endif %}
+
+    {%- if is_post and page.previous or is_post and page.next %}
+    <nav class="pager-cards" aria-label="More posts">
+      {%- if page.previous %}
+      <a class="pager-card" href="{{ page.previous.url | relative_url }}" rel="prev">
+        <span class="pager-card__label">← PREVIOUS</span>
+        <span class="pager-card__title">{{ page.previous.title | markdownify | strip_html | strip }}</span>
+      </a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="pager-card pager-card--next" href="{{ page.next.url | relative_url }}" rel="next">
+        <span class="pager-card__label">NEXT →</span>
+        <span class="pager-card__title">{{ page.next.title | markdownify | strip_html | strip }}</span>
+      </a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+
+    {%- if is_post %}
+    {% include author-card.html %}
+    {%- endif %}
+  </div>
+</article>

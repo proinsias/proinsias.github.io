@@ -16,9 +16,10 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-# Review documentation to determine if you should use `theme` or `remote_theme`
-# https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/#installing-the-theme
-remote_theme: mmistakes/minimal-mistakes@4.28.0
+# No theme: the site's own layouts, includes and styles live in _layouts/,
+# _includes/, _sass/site/ and assets/.
+# `theme: null` stops GitHub Pages from adding its default Primer theme.
+theme: null
 
 locale: en-US
 title: Looking for data in all the right places...
@@ -35,8 +36,6 @@ url: https://proinsias.github.io # Leave off trailing forward slashes when setti
 # baseurl: '/blog' # the subpath of your site, e.g. "/blog"  # Don't need this if there's no subpath.
 # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
 repository: proinsias/proinsias.github.io
-# "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
-minimal_mistakes_skin: default
 # filename of teaser fallback teaser image placed in /images/,
 # e.g., "500x300.png"
 teaser: # path of fallback teaser image, e.g. "/assets/images/500x300.png"
