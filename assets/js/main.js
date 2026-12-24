@@ -104,11 +104,44 @@
     toc.hidden = false;
   }
 
-  /** Escapes text for safe insertion into HTML. */
-  function escapeHtml(text) {
-    return String(text).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+  /**
+   * Creates an element with a class and, optionally, text. Text is set with
+   * textContent, so nothing from the search index is ever parsed as HTML.
+   */
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) {
+      node.className = className;
+    }
+    if (text !== undefined) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  /** Builds one search result row, matching the post-list.html markup. */
+  function buildResultRow(post) {
+    var row = el('li', 'post-row');
+
+    var meta = el('div', 'post-row__meta');
+    var time = el('time', '', post.date);
+    time.setAttribute('datetime', post.iso);
+    meta.appendChild(time);
+    meta.appendChild(el('span', 'post-row__kind', post.kind || ''));
+    row.appendChild(meta);
+
+    var main = el('div', 'post-row__main');
+    var title = el('h3', 'post-row__title');
+    var link = el('a', '', post.title);
+    // Only same-site paths come from search.json; refuse anything else.
+    link.href = /^\/(?!\/)/.test(post.url) ? post.url : '#';
+    title.appendChild(link);
+    main.appendChild(title);
+    if (post.dek) {
+      main.appendChild(el('p', 'post-row__dek', post.dek));
+    }
+    row.appendChild(main);
+    return row;
   }
 
   /**
@@ -132,7 +165,7 @@
         return;
       }
       if (!words.length) {
-        results.innerHTML = '';
+        results.replaceChildren();
         status.textContent = index.length + ' posts to search.';
         return;
       }
@@ -153,27 +186,11 @@
         return b.score - a.score || (a.post.iso < b.post.iso ? 1 : -1);
       });
       status.textContent = hits.length === 1 ? '1 post found.' : hits.length + ' posts found.';
-      results.innerHTML = hits
-        .slice(0, 100)
-        .map(function (hit) {
-          var p = hit.post;
-          return (
-            '<li class="post-row"><div class="post-row__meta"><time datetime="' +
-            escapeHtml(p.iso) +
-            '">' +
-            escapeHtml(p.date) +
-            '</time><span class="post-row__kind">' +
-            escapeHtml(p.kind || '') +
-            '</span></div><div class="post-row__main"><h3 class="post-row__title"><a href="' +
-            escapeHtml(p.url) +
-            '">' +
-            escapeHtml(p.title) +
-            '</a></h3><p class="post-row__dek">' +
-            escapeHtml(p.dek) +
-            '</p></div></li>'
-          );
-        })
-        .join('');
+      var fragment = document.createDocumentFragment();
+      hits.slice(0, 100).forEach(function (hit) {
+        fragment.appendChild(buildResultRow(hit.post));
+      });
+      results.replaceChildren(fragment);
     }
 
     status.textContent = 'Loading the search index…';
