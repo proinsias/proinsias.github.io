@@ -1,0 +1,326 @@
+// About page: portrait hero, career timeline, toolkit, contact and mottos.
+
+// Hero: copy on the left, the portrait with an orbiting planet on the right.
+.about-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 56px;
+    padding-block: clamp(56px, 9vw, 96px) 24px;
+
+    .kicker {
+        margin-bottom: 28px;
+        letter-spacing: 0.16em;
+    }
+}
+
+.about-hero__copy {
+    flex: 999 1 540px;
+    min-width: 0;
+}
+
+.about-hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(56px, 8.5vw, 116px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+
+    em {
+        display: block;
+        color: var(--accent);
+    }
+}
+
+.about-hero__greeting {
+    display: block;
+    color: var(--text-soft);
+    font-size: 0.55em;
+    line-height: 1.2;
+}
+
+// A hand that waves twice on load, then rests.
+.wave {
+    display: inline-block;
+    transform-origin: 70% 75%;
+    animation: wave 2.4s ease-in-out 0.4s 1;
+}
+
+@keyframes wave {
+    0%,
+    60%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    10%,
+    30% {
+        transform: rotate(16deg);
+    }
+
+    20%,
+    40% {
+        transform: rotate(-8deg);
+    }
+}
+
+.about-hero__lede {
+    max-width: 620px;
+    margin: 32px 0 0;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--text-soft);
+}
+
+.about-hero__roles {
+    margin-top: 28px;
+
+    .pill {
+        color: var(--text);
+        background: var(--panel);
+    }
+}
+
+// Portrait: a round photo in an amber glow, circled by a dashed orbit
+// with a small planet riding on it.
+.portrait {
+    position: relative;
+    flex: 1 1 280px;
+    max-width: 360px;
+    margin: 0 auto;
+
+    // Keeps the figure square (padding is a share of the width).
+    &::before {
+        content: '';
+        display: block;
+        padding-top: 100%;
+    }
+}
+
+.portrait__photo {
+    position: absolute;
+    inset: 12%;
+    width: 76%;
+    height: 76%;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow:
+        0 0 0 6px rgba($accent, 0.85),
+        0 0 80px 10px rgba($accent, 0.35);
+}
+
+.portrait__orbit {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed var(--line-strong);
+    border-radius: 50%;
+    animation: orbit 24s linear infinite;
+}
+
+.portrait__planet {
+    position: absolute;
+    top: 50%;
+    left: -9px;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 18px rgba($teal, 0.7);
+}
+
+@keyframes orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Timeline: a vertical line with a dot per stop; the current stop glows.
+.timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 36px;
+    list-style: none;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        left: 7px;
+        width: 2px;
+        background: linear-gradient(180deg, var(--teal), var(--accent));
+        opacity: 0.6;
+    }
+}
+
+.timeline__stop {
+    position: relative;
+    max-width: var(--wrap-text);
+    padding-bottom: 40px;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 6px;
+        left: -36px;
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--teal);
+        border-radius: 50%;
+        background: var(--ground-deep);
+    }
+
+    &:last-child {
+        padding-bottom: 0;
+    }
+}
+
+.timeline__stop.timeline__stop--now {
+    padding: 28px 32px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--panel);
+
+    &::before {
+        top: 34px;
+        border-color: var(--accent);
+        background: var(--accent);
+        box-shadow: 0 0 0 6px rgba($accent, 0.2);
+    }
+
+    .timeline__label {
+        color: var(--accent);
+    }
+}
+
+.timeline__label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--teal);
+}
+
+.timeline__title {
+    margin: 10px 0 8px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 36px);
+    line-height: 1.1;
+}
+
+.timeline__text {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--text-soft);
+}
+
+// Toolkit: one panel per group, each holding chips.
+.toolkit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.toolkit__group {
+    flex: 1 1 340px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+.toolkit__name {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+}
+
+.toolkit__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chip {
+    padding: 6px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--panel-strong);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text);
+}
+
+// Contact: one wide panel with the amber glow in its corner.
+.contact {
+    padding: clamp(32px, 6vw, 64px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background:
+        radial-gradient(600px 300px at 100% 0%, rgba($accent, 0.16), transparent 70%),
+        var(--panel);
+
+    .section__title {
+        margin-bottom: 32px;
+    }
+}
+
+.contact__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.contact__note {
+    margin-top: 32px;
+    color: var(--text-soft);
+
+    p {
+        margin: 0;
+    }
+
+    a {
+        text-decoration: underline;
+        text-decoration-color: var(--line-strong);
+        text-underline-offset: 3px;
+    }
+}
+
+// Mottos: framed pictures side by side, stacking on phones. Each grows in
+// proportion to its width/height ratio, so a row shares one height.
+.mottos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+.motto {
+    flex: var(--ratio, 1) 1 0;
+    min-width: min(100%, 300px);
+    margin: 0;
+
+    img {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wave,
+    .portrait__orbit {
+        animation: none;
+    }
+}

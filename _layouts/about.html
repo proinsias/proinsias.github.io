@@ -1,0 +1,108 @@
+---
+layout: default
+---
+{%- comment -%}
+  About page. All of its copy lives in _pages/about.md's front matter:
+    hero      kicker, greeting, name, lede and role pills
+    journey   the career timeline, oldest first (`current: true` marks now)
+    toolkit   grouped tool chips
+    contact   buttons; the first is the solid call to action
+    mottos    two framed pictures at the end
+  The page body (Markdown) shows under the contact buttons.
+{%- endcomment -%}
+{%- assign hero = page.hero -%}
+
+<article class="about">
+  <section class="about-hero wrap" aria-labelledby="about-title">
+    <div class="about-hero__copy">
+      {%- if hero.kicker %}<p class="kicker kicker--accent">{{ hero.kicker | upcase }}</p>{% endif %}
+      <h1 class="about-hero__title" id="about-title">
+        <span class="about-hero__greeting">{{ hero.greeting }} <span class="wave" aria-hidden="true">👋</span></span>
+        <em>{{ hero.name }}</em>
+      </h1>
+      {%- if hero.lede %}<p class="about-hero__lede">{{ hero.lede }}</p>{% endif %}
+      {%- if hero.roles %}
+      <ul class="pills about-hero__roles" aria-label="In short">
+        {%- for role in hero.roles %}<li class="pill">{{ role }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+      <div class="hero__actions">
+        <a class="button button--solid" href="#contact">Say hello</a>
+        <a class="button" href="#path">See the path</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="portrait__orbit" aria-hidden="true"><span class="portrait__planet"></span></div>
+      <img class="portrait__photo" src="{{ site.author.avatar | relative_url }}" alt="Portrait of {{ site.author.name }}" width="400" height="400" fetchpriority="high">
+    </figure>
+  </section>
+
+  {%- if page.journey %}
+  <section class="section wrap" id="path" aria-labelledby="path-title">
+    <p class="eyebrow"><span class="eyebrow__num">01</span>THE PATH</p>
+    <h2 class="section__title" id="path-title">From black holes <em>to better care.</em></h2>
+    <ol class="timeline" role="list">
+      {%- for stop in page.journey %}
+      <li class="timeline__stop{% if stop.current %} timeline__stop--now{% endif %}">
+        <p class="timeline__label">{{ stop.label | upcase }}</p>
+        <h3 class="timeline__title">{% if stop.url %}<a href="{{ stop.url | relative_url }}">{{ stop.title }}</a>{% else %}{{ stop.title }}{% endif %}</h3>
+        <p class="timeline__text">{{ stop.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+    <a class="more-link" href="{{ '/portfolio/' | relative_url }}">THE FULL PORTFOLIO →</a>
+  </section>
+  {%- endif %}
+
+  {%- if page.toolkit %}
+  <section class="section wrap" id="toolkit" aria-labelledby="toolkit-title">
+    <p class="eyebrow"><span class="eyebrow__num">02</span>TOOLKIT</p>
+    <h2 class="section__title" id="toolkit-title">Tools I reach for, <em>and others.</em></h2>
+    <div class="toolkit">
+      {%- for group in page.toolkit %}
+      <div class="toolkit__group">
+        <h3 class="toolkit__name">{{ group.group | upcase }}</h3>
+        <ul class="toolkit__items" role="list">
+          {%- for item in group.items %}<li class="chip">{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if site.posts.size > 0 %}
+  <section class="section wrap" id="writing" aria-labelledby="writing-title">
+    <p class="eyebrow"><span class="eyebrow__num">03</span>LATEST WRITING</p>
+    <h2 class="section__title" id="writing-title">What I'm <em>writing about.</em></h2>
+    {%- assign latest = site.posts | slice: 0, 3 %}
+    {% include post-list.html posts=latest %}
+    <a class="more-link" href="{{ '/posts/' | relative_url }}">ALL {{ site.posts.size }} POSTS →</a>
+  </section>
+  {%- endif %}
+
+  <section class="section wrap" id="contact" aria-labelledby="contact-title">
+    <div class="contact">
+      <p class="eyebrow"><span class="eyebrow__num">04</span>SAY HELLO</p>
+      <h2 class="section__title" id="contact-title">Let's <em>talk.</em></h2>
+      <div class="contact__buttons">
+        {%- for link in page.contact %}
+        <a class="button{% if forloop.first %} button--solid{% endif %}" href="{{ link.url }}"{% if link.rel_me %} rel="me noopener"{% else %} rel="noopener"{% endif %}>{{ link.label }}</a>
+        {%- endfor %}
+      </div>
+      {%- if content != "" %}
+      <div class="contact__note">{{ content }}</div>
+      {%- endif %}
+    </div>
+  </section>
+
+  {%- if page.mottos %}
+  <section class="section wrap" aria-label="Words to work by">
+    <div class="mottos">
+      {%- for motto in page.mottos %}
+      <figure class="motto"{% if motto.ratio %} style="--ratio: {{ motto.ratio }}"{% endif %}><img src="{{ motto.image | relative_url }}" alt="{{ motto.alt | escape }}" loading="lazy"></figure>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</article>
