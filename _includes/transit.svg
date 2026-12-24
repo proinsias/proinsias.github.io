@@ -8,11 +8,15 @@
     </radialGradient>
   </defs>
   <circle cx="220" cy="140" r="130" fill="url(#transit-star)" opacity="0.9"/>
-  <circle class="transit__planet" cx="250" cy="130" r="16"/>
+  <!-- The planet crosses the star; _home.scss moves it 320 units, from x=60 to x=380. -->
+  <circle class="transit__planet" cx="60" cy="130" r="16"/>
   <line x1="20" y1="330" x2="420" y2="330" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1"/>
-  <path d="M20 300 L170 300 C185 300 190 340 205 340 L235 340 C250 340 255 300 270 300 L420 300" fill="none" style="stroke: var(--teal)" stroke-width="2"/>
+  <!-- The light curve dips while the planet is in front of the star (x=74 to 366). -->
+  <path d="M20 300 L74 300 C90 300 90 340 106 340 L334 340 C350 340 350 300 366 300 L420 300" fill="none" style="stroke: var(--teal)" stroke-width="2"/>
   <g style="fill: var(--teal)" opacity="0.55">
-    <circle cx="40" cy="297" r="2"/><circle cx="70" cy="303" r="2"/><circle cx="100" cy="299" r="2"/><circle cx="130" cy="302" r="2"/><circle cx="160" cy="298" r="2"/><circle cx="195" cy="333" r="2"/><circle cx="215" cy="342" r="2"/><circle cx="240" cy="338" r="2"/><circle cx="280" cy="301" r="2"/><circle cx="310" cy="298" r="2"/><circle cx="340" cy="302" r="2"/><circle cx="370" cy="299" r="2"/><circle cx="400" cy="301" r="2"/>
+    <circle cx="40" cy="299" r="2"/><circle cx="70" cy="298" r="2"/><circle cx="100" cy="333.5" r="2"/><circle cx="130" cy="343" r="2"/><circle cx="160" cy="337" r="2"/><circle cx="190" cy="337" r="2"/><circle cx="220" cy="342" r="2"/><circle cx="250" cy="337" r="2"/><circle cx="280" cy="339" r="2"/><circle cx="310" cy="342" r="2"/><circle cx="340" cy="329.5" r="2"/><circle cx="370" cy="302" r="2"/><circle cx="400" cy="298" r="2"/>
   </g>
+  <!-- A reading that keeps pace with the planet along the curve. -->
+  <circle class="transit__reading" cx="60" cy="300" r="5"/>
   <text x="20" y="372" class="transit__label">BRIGHTNESS · TIME → A TRANSIT</text>
 </svg>

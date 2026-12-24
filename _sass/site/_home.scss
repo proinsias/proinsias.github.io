@@ -52,8 +52,76 @@
     margin: 0;
 }
 
+// The transit plays on a loop: the planet crosses the star while the reading
+// on the light curve keeps pace and dips. Positions match _includes/transit.svg
+// (the planet starts at x=60 and moves 320 units; the dip runs x=74 to 366).
 .transit__planet {
     fill: var(--ground);
+    animation: transit-cross 9s linear infinite;
+}
+
+.transit__reading {
+    fill: var(--teal);
+    animation: transit-dip 9s linear infinite;
+}
+
+@keyframes transit-cross {
+    0% {
+        transform: translateX(0);
+        opacity: 0;
+    }
+
+    4%,
+    96% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(320px);
+        opacity: 0;
+    }
+}
+
+@keyframes transit-dip {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    4.375% {
+        transform: translate(14px, 0);
+    }
+
+    14.375% {
+        transform: translate(46px, 40px);
+    }
+
+    85.625% {
+        transform: translate(274px, 40px);
+    }
+
+    95.625% {
+        transform: translate(306px, 0);
+    }
+
+    100% {
+        transform: translate(320px, 0);
+    }
+}
+
+// Without motion, hold the planet mid-transit.
+@media (prefers-reduced-motion: reduce) {
+    .transit__planet,
+    .transit__reading {
+        animation: none;
+    }
+
+    .transit__planet {
+        transform: translateX(160px);
+    }
+
+    .transit__reading {
+        transform: translate(160px, 40px);
+    }
 }
 
 .transit__label {
