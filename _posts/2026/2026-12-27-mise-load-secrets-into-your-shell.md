@@ -26,15 +26,15 @@ _.source = ".mise.local.env.sh"
 
 ```bash
 # .mise.local.env.sh
-if token=$(gh auth token 2>/dev/null) && [ -n "$token" ]; then
+if token=$(gh auth token) && [ -n "$token" ]; then
     export GITHUB_API_TOKEN="$token"
     export GITHUB_TOKEN="$token"
     export MISE_GIT_TOKEN="$token"
 fi
 ```
 
-The check means that when I'm not signed in to `gh`, the script sets nothing
-instead of exporting empty tokens.
+The check means that when `gh` can't give me a token, the script sets nothing
+instead of exporting empty tokens, and `gh`'s own error message still shows why.
 
 mise reruns the script each time it computes the environment, so keep it fast.
 Because the config has an `[env]` section, mise only loads it once I trust it. A

@@ -20,7 +20,11 @@ Quit Mail first so the database isn't in use, then vacuum it and reopen Mail:
 ```shell
 osascript -e 'tell application "Mail" to quit'
 db=$(ls -td ~/Library/Mail/V*/MailData/Envelope\ Index | head -n 1)
-/usr/bin/sqlite3 "$db" vacuum
+if [ -f "$db" ]; then
+    /usr/bin/sqlite3 "$db" vacuum
+else
+    echo "No Mail index found" >&2
+fi
 open -a Mail
 ```
 
