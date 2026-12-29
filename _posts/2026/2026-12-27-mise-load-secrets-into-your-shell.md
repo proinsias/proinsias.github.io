@@ -26,12 +26,21 @@ _.source = ".mise.local.env.sh"
 
 ```bash
 # .mise.local.env.sh
-export GITHUB_API_TOKEN=$(gh auth token)
-export GITHUB_TOKEN=${GITHUB_API_TOKEN}
-export MISE_GIT_TOKEN=${GITHUB_API_TOKEN}
+if token=$(gh auth token 2>/dev/null) && [ -n "$token" ]; then
+    export GITHUB_API_TOKEN="$token"
+    export GITHUB_TOKEN="$token"
+    export MISE_GIT_TOKEN="$token"
+fi
 ```
 
+The check means that when I'm not signed in to `gh`, the script sets nothing
+instead of exporting empty tokens.
+
 mise reruns the script each time it computes the environment, so keep it fast.
+Because the config has an `[env]` section, mise only loads it once I trust it. A
+mise command I type in the terminal usually trusts it for me. If mise skips the
+file, `mise trust` fixes that.
+
 Both files are personal, so I keep them out of git:
 
 ```shell

@@ -33,6 +33,11 @@ edit it.
 still check the file. `--skip-worktree` says what I mean: I changed this on
 purpose. The flag lives in my local index, so I set it again in each clone.
 
+One catch: if someone changes the file upstream, `git pull` stops with "Please
+commit your changes or stash them before you merge." I have to clear the flag,
+stash my edit, pull and set it up again. For values that change often upstream,
+a separate untracked local config file is less work.
+
 Via
 [this Stack Overflow answer](https://stackoverflow.com/questions/21756531/git-ignore-local-changes-to-portions-of-tracked-files).
 
