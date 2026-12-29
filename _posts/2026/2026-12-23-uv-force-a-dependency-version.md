@@ -2,7 +2,7 @@
 layout: single
 title: "uv: Force a dependency version with override-dependencies"
 excerpt: Overrule a version that another package pins
-date: 2026-12-29
+date: 2026-12-23
 categories:
     - til
 tags:

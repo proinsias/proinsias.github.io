@@ -2,7 +2,7 @@
 layout: single
 title: "mise: Load secrets into your shell with _.source"
 excerpt: Source a script so its exports reach your shell
-date: 2026-12-29
+date: 2026-12-27
 categories:
     - til
 tags:

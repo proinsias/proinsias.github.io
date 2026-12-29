@@ -2,7 +2,7 @@
 layout: single
 title: "macOS: Speed up Mail by vacuuming its index"
 excerpt: Compact the SQLite database behind Mail
-date: 2026-12-29
+date: 2026-12-28
 categories:
     - til
 tags:

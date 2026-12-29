@@ -2,7 +2,7 @@
 layout: single
 title: "pre-commit: Install every hook type at once"
 excerpt: Set default_install_hook_types in the config
-date: 2026-12-29
+date: 2026-12-24
 categories:
     - til
 tags:

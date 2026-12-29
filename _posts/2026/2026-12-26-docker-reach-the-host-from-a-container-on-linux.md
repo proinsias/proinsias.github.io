@@ -2,7 +2,7 @@
 layout: single
 title: "Docker: Reach the host from a container on Linux"
 excerpt: Map host.docker.internal to host-gateway
-date: 2026-12-29
+date: 2026-12-26
 categories:
     - til
 tags:

@@ -2,7 +2,7 @@
 layout: single
 title: "Git: Ignore local edits to a tracked file"
 excerpt: Mark it skip-worktree so personal changes never get staged
-date: 2026-12-29
+date: 2026-12-25
 categories:
     - til
 tags:
